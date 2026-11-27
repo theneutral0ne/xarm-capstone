@@ -21,7 +21,8 @@ class TestROSIntegration(unittest.TestCase):
         from xarm_ros2_node.xarm_node import XArmNode
 
         with patch.dict(os.environ, {"SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy"}):
-            rclpy.init(args=[])
+            topic = f"test_target_xy_{os.getpid()}"
+            rclpy.init(args=["--ros-args", "-p", f"topic:={topic}"])
             self.addCleanup(rclpy.try_shutdown)
             driver = FakeController()
             with patch("xarm_ros2_node.xarm_node.ArmController", return_value=ArmController(driver)):
@@ -32,12 +33,12 @@ class TestROSIntegration(unittest.TestCase):
             monitor = rclpy.create_node("test_target_monitor")
             self.addCleanup(monitor.destroy_node)
             received = []
-            monitor.create_subscription(Point, "target_xy", received.append, 10)
+            monitor.create_subscription(Point, topic, received.append, 10)
 
             deadline = time.monotonic() + 5.0
-            while click_node.count_subscribers("target_xy") < 2 and time.monotonic() < deadline:
+            while click_node.count_subscribers(topic) < 2 and time.monotonic() < deadline:
                 rclpy.spin_once(click_node, timeout_sec=0.05)
-            self.assertEqual(click_node.count_subscribers("target_xy"), 2)
+            self.assertEqual(click_node.count_subscribers(topic), 2)
 
             pygame.init()
             pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=(600, 150)))

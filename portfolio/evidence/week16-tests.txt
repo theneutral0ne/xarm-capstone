@@ -45,4 +45,4 @@ tests/test_ros_integration.py::TestROSIntegration::test_click_reaches_arm_throug
     import sre_constants
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-============== 21 passed, 3 warnings, 2 subtests passed in 1.87s ==============
+============== 21 passed, 3 warnings, 2 subtests passed in 1.86s ==============
