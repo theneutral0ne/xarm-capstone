@@ -1,0 +1,43 @@
+> colcon build --packages-select xarm_ros2_node --event-handlers console_direct+
+
+Starting >>> xarm_ros2_node
+running egg_info
+creating ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info
+writing ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\PKG-INFO
+writing dependency_links to ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\dependency_links.txt
+writing entry points to ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\entry_points.txt
+writing requirements to ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\requires.txt
+writing top-level names to ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\top_level.txt
+writing manifest file '..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\SOURCES.txt'
+reading manifest file '..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\SOURCES.txt'
+writing manifest file '..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info\SOURCES.txt'
+running build
+running build_py
+creating C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node
+copying xarm_ros2_node\click_publisher.py -> C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node
+copying xarm_ros2_node\xarm_node.py -> C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node
+copying xarm_ros2_node\__init__.py -> C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node
+running install
+running install_lib
+creating C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node
+copying C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node\click_publisher.py -> C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node
+copying C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node\xarm_node.py -> C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node
+copying C:\je49d\w\build\xarm_ros2_node\build\lib\xarm_ros2_node\__init__.py -> C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node
+byte-compiling C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node\click_publisher.py to click_publisher.cpython-312.pyc
+byte-compiling C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node\xarm_node.py to xarm_node.cpython-312.pyc
+byte-compiling C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node\__init__.py to __init__.cpython-312.pyc
+running install_data
+creating C:\je49d\w\install\xarm_ros2_node\share\ament_index\resource_index\packages
+copying resource\xarm_ros2_node -> C:\je49d\w\install\xarm_ros2_node\share\ament_index\resource_index\packages
+copying package.xml -> C:\je49d\w\install\xarm_ros2_node\share\xarm_ros2_node
+running install_egg_info
+Copying ..\..\build\xarm_ros2_node\xarm_ros2_node.egg-info to C:\je49d\w\install\xarm_ros2_node\Lib\site-packages\xarm_ros2_node-0.1.0-py3.12.egg-info
+running install_scripts
+Installing click_publisher-script.py script to C:\je49d\w\install\xarm_ros2_node\lib\xarm_ros2_node
+Installing click_publisher.exe script to C:\je49d\w\install\xarm_ros2_node\lib\xarm_ros2_node
+Installing xarm_node-script.py script to C:\je49d\w\install\xarm_ros2_node\lib\xarm_ros2_node
+Installing xarm_node.exe script to C:\je49d\w\install\xarm_ros2_node\lib\xarm_ros2_node
+writing list of installed files to 'C:\je49d\w\build\xarm_ros2_node\install.log'
+Finished <<< xarm_ros2_node [2.98s]
+
+Summary: 1 package finished [3.56s]

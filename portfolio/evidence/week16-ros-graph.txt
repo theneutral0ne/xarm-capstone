@@ -1,0 +1,12 @@
+Local ROS 2 Jazzy test on Windows with Pygame input and a fake controller.
+> ros2 node list --no-daemon --spin-time 2
+/click_publisher
+/xarm_node
+
+> ros2 topic echo --once /target_xy geometry_msgs/msg/Point
+x: 600.0
+y: 150.0
+z: 0.0
+---
+
+Fake controller received ([(6, 550), (5, 460)], 500, False)

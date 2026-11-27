@@ -47,3 +47,16 @@ class TestMockClickTarget(unittest.TestCase):
         with self.assertLogs("xarm_toolkit.targets.mock_click", level="WARNING"):
             result = MockClickTarget(window_size=(400, 300)).get_target()
         self.assertEqual(result, (400.0, 300.0))
+
+    def test_persistent_window_keeps_queued_clicks_and_closes_on_escape(self) -> None:
+        source = MockClickTarget(persistent=True)
+        pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=(80, 100)))
+        pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONDOWN, pos=(600, 450)))
+        pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE))
+
+        self.assertEqual(source.get_target(), (80.0, 100.0))
+        self.assertTrue(pygame.display.get_init())
+        self.assertEqual(source.get_target(), (600.0, 450.0))
+        with self.assertRaises(TargetSelectionCancelled):
+            source.get_target()
+        self.assertFalse(pygame.display.get_init())
