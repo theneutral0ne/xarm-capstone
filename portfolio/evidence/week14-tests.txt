@@ -1,0 +1,24 @@
+> python -m pytest -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\riley\xarm-course-test-312\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: F:\Cert 4\Semester 2\Robotics\Week 14\xarm-capstone
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests/test_arm_controller.py::TestArmController::test_centre_click PASSED [  7%]
+tests/test_arm_controller.py::TestArmController::test_close_twice PASSED [ 15%]
+tests/test_arm_controller.py::TestArmController::test_edge_clicks PASSED [ 23%]
+tests/test_arm_controller.py::TestArmController::test_invalid_position_is_rejected_before_sending PASSED [ 30%]
+tests/test_arm_controller.py::TestArmController::test_missing_arm_explains_the_connection_error PASSED [ 38%]
+tests/test_arm_controller.py::TestArmController::test_reads_and_unload_use_the_driver PASSED [ 46%]
+tests/test_mock_click.py::TestMockClickTarget::test_click_returns_a_float_pair PASSED [ 53%]
+tests/test_mock_click.py::TestMockClickTarget::test_close_window_cancels PASSED [ 61%]
+tests/test_mock_click.py::TestMockClickTarget::test_custom_window_keeps_the_shared_coordinates PASSED [ 69%]
+tests/test_mock_click.py::TestMockClickTarget::test_escape_cancels PASSED [ 76%]
+tests/test_target_source.py::TestTargetSource::test_cancel_is_a_runtime_error PASSED [ 84%]
+tests/test_target_source.py::TestTargetSource::test_empty_ari_stub_uses_the_cancel_exception PASSED [ 92%]
+tests/test_target_source.py::TestTargetSource::test_sources_implement_target_source PASSED [100%]
+
+============================= 13 passed in 1.16s ==============================

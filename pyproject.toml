@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xarm-toolkit"
+version = "0.1.0"
+description = "Point a Hiwonder xArm at targets from interchangeable sources."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Riley Allan"}]
+dependencies = ["xarm==0.0.4", "hidapi>=0.15"]
+
+[project.optional-dependencies]
+mock = ["pygame>=2.5"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
