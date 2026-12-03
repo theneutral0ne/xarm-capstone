@@ -1,6 +1,4 @@
-from xarm_toolkit import ArmController
-from xarm_toolkit.targets import TargetSelectionCancelled
-from xarm_toolkit.targets.mock_click import MockClickTarget
+from xarm_toolkit import ArmController, MockClickTarget, TargetSelectionCancelled
 
 
 def main() -> None:

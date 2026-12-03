@@ -1,7 +1,5 @@
 import logging
 
-import pygame
-
 from .target_source import TargetSelectionCancelled, TargetSource
 
 logger = logging.getLogger(__name__)
@@ -40,6 +38,8 @@ class MockClickTarget(TargetSource):
         Raises:
             TargetSelectionCancelled: The user closes the window or presses Escape.
         """
+        import pygame
+
         try:
             if self._window is None:
                 pygame.init()
@@ -61,11 +61,15 @@ class MockClickTarget(TargetSource):
 
     def close(self) -> None:
         """Close the click window and release Pygame."""
+        import pygame
+
         pygame.quit()
         self._window = None
 
-    def _draw_hint(self, window: pygame.Surface) -> None:
+    def _draw_hint(self, window) -> None:
         """Draw the hint if a font is available."""
+        import pygame
+
         window.fill((245, 245, 245))
         try:
             font = pygame.font.Font(None, 24)

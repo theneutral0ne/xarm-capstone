@@ -1,8 +1,7 @@
 import unittest
 
-from xarm_toolkit.targets import TargetSelectionCancelled, TargetSource
-from xarm_toolkit.targets.ari_tracker import ARIPersonTracker
-from xarm_toolkit.targets.mock_click import MockClickTarget
+from xarm_toolkit import MockClickTarget, TargetSelectionCancelled, TargetSource
+from xarm_toolkit.targets import ARIPersonTracker
 
 
 class TestTargetSource(unittest.TestCase):

@@ -1,9 +1,7 @@
 import argparse
 
-from xarm_toolkit.arm_controller import ArmController
-from xarm_toolkit.targets import TargetSelectionCancelled, TargetSource
-from xarm_toolkit.targets.ari_tracker import ARIPersonTracker
-from xarm_toolkit.targets.mock_click import MockClickTarget
+from xarm_toolkit import ArmController, MockClickTarget, TargetSelectionCancelled, TargetSource
+from xarm_toolkit.targets import ARIPersonTracker
 
 
 def run(source: TargetSource) -> None:

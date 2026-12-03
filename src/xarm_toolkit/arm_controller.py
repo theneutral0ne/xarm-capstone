@@ -1,8 +1,10 @@
+import os
+
 import xarm
 
 
 class ArmController:
-    """Wrap the xarm USB controller and point it at screen coordinates."""
+    """Wrap the xArm controller and point it at screen coordinates."""
 
     PAN_ID = 6
     TILT_ID = 5
@@ -14,19 +16,29 @@ class ArmController:
     TILT_SIGN = 1
 
     def __init__(self, controller: xarm.Controller | None = None) -> None:
-        """Open the USB arm or use a controller supplied for testing.
+        """Open the xArm or use a controller supplied for testing.
 
         Args:
             controller: An existing xarm controller or compatible fake.
 
         Raises:
-            RuntimeError: The USB arm cannot be opened.
+            RuntimeError: The selected driver is missing or the USB arm cannot be opened.
         """
+        self._servo_type = xarm.Servo
         if controller is None:
-            try:
-                controller = xarm.Controller("USB")
-            except OSError as error:
-                raise RuntimeError("Could not open the xArm USB HID device.") from error
+            if os.environ.get("XARM_SIM") == "1":
+                try:
+                    import xarm_sim
+                except ImportError as error:
+                    raise RuntimeError("Install the teacher's xarm_sim package to use XARM_SIM=1.") from error
+
+                controller = xarm_sim.Controller("SIM", action_name=os.environ.get("XARM_SIM_ACTION"))
+                self._servo_type = xarm_sim.Servo
+            else:
+                try:
+                    controller = xarm.Controller("USB")
+                except OSError as error:
+                    raise RuntimeError("Could not open the xArm USB HID device.") from error
 
         self._controller = controller
         self._closed = False
@@ -63,7 +75,7 @@ class ArmController:
         for servo_id, position in moves:
             if not isinstance(position, int) or not 0 <= position <= 1000:
                 raise ValueError("Servo position must be a whole number from 0 to 1000.")
-            servos.append(xarm.Servo(servo_id, position))
+            servos.append(self._servo_type(servo_id, position))
 
         self._controller.setPosition(servos, duration=duration_ms, wait=False)
 
@@ -131,10 +143,12 @@ class ArmController:
         return round(pan), round(tilt)
 
     def close(self) -> None:
-        """Release the USB connection once."""
+        """Release the USB device if one was opened."""
         if not self._closed:
             # xarm 0.0.4 has no public close method.
-            self._controller._device.close()
+            device = self._controller._device
+            if device is not None:
+                device.close()
             self._closed = True
 
     def __enter__(self) -> "ArmController":
@@ -142,5 +156,5 @@ class ArmController:
         return self
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:
-        """Release the USB connection on leaving a with block."""
+        """Close the controller on leaving a with block."""
         self.close()
