@@ -1,10 +1,5 @@
-# Part B toolkit evidence
+# Part B xArm toolkit
 
-The [design notes](design.md) have the UML and the shared coordinate space. The design commit comes before the implementation. The 800 by 600 float pair is enough for the arm to aim. It also gives Pygame and the later ARI adapter one format to agree on. Both end through the same cancel exception.
+I used the same target format for Pygame and the ARI stub. The window uses 800 by 600 pixels, with x going right and y going down. The controller takes the point and works out the pan and tilt. [Design notes and class diagram](design.md)
 
-All 13 tests passed. The controller fake records positions and durations. The click tests post Pygame events in a headless window. The physical click-to-arm demonstration and calibration still need the lab arm.
-
-- [Screenshot of pytest output](evidence/week14-tests.png)
-- [Test output](evidence/week14-tests.txt)
-
-[Session 14](https://civ-rob.netlify.app/sessions/session-14/)
+I tested the controller without hardware and ran the standalone click demo in the teacher simulator. The left and right clicks moved the base and the high and low clicks changed the tilt. [Pytest screenshot](evidence/week14-tests.png), [click demo](evidence/week14-sim-demo.mp4) and [standalone script](../scripts/click_demo.py).

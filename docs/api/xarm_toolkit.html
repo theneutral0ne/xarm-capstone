@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="pdoc 16.0.0"/>
+    <title>xarm_toolkit API documentation</title>
+
+    <style>/*! * Bootstrap Reboot v5.0.0 (https://getbootstrap.com/) * Copyright 2011-2021 The Bootstrap Authors * Copyright 2011-2021 Twitter, Inc. * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE) * Forked from Normalize.css, licensed MIT (https://github.com/necolas/normalize.css/blob/master/LICENSE.md) */*,::after,::before{box-sizing:border-box}@media (prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}hr{margin:1rem 0;color:inherit;background-color:currentColor;border:0;opacity:.25}hr:not([size]){height:1px}h1,h2,h3,h4,h5,h6{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2}h1{font-size:calc(1.375rem + 1.5vw)}@media (min-width:1200px){h1{font-size:2.5rem}}h2{font-size:calc(1.325rem + .9vw)}@media (min-width:1200px){h2{font-size:2rem}}h3{font-size:calc(1.3rem + .6vw)}@media (min-width:1200px){h3{font-size:1.75rem}}h4{font-size:calc(1.275rem + .3vw)}@media (min-width:1200px){h4{font-size:1.5rem}}h5{font-size:1.25rem}h6{font-size:1rem}p{margin-top:0;margin-bottom:1rem}abbr[data-bs-original-title],abbr[title]{-webkit-text-decoration:underline dotted;text-decoration:underline dotted;cursor:help;-webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}address{margin-bottom:1rem;font-style:normal;line-height:inherit}ol,ul{padding-left:2rem}dl,ol,ul{margin-top:0;margin-bottom:1rem}ol ol,ol ul,ul ol,ul ul{margin-bottom:0}dt{font-weight:700}dd{margin-bottom:.5rem;margin-left:0}blockquote{margin:0 0 1rem}b,strong{font-weight:bolder}small{font-size:.875em}mark{padding:.2em;background-color:#fcf8e3}sub,sup{position:relative;font-size:.75em;line-height:0;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}a{color:#0d6efd;text-decoration:underline}a:hover{color:#0a58ca}a:not([href]):not([class]),a:not([href]):not([class]):hover{color:inherit;text-decoration:none}code,kbd,pre,samp{font-family:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1em;direction:ltr;unicode-bidi:bidi-override}pre{display:block;margin-top:0;margin-bottom:1rem;overflow:auto;font-size:.875em}pre code{font-size:inherit;color:inherit;word-break:normal}code{font-size:.875em;color:#d63384;word-wrap:break-word}a>code{color:inherit}kbd{padding:.2rem .4rem;font-size:.875em;color:#fff;background-color:#212529;border-radius:.2rem}kbd kbd{padding:0;font-size:1em;font-weight:700}figure{margin:0 0 1rem}img,svg{vertical-align:middle}table{caption-side:bottom;border-collapse:collapse}caption{padding-top:.5rem;padding-bottom:.5rem;color:#6c757d;text-align:left}th{text-align:inherit;text-align:-webkit-match-parent}tbody,td,tfoot,th,thead,tr{border-color:inherit;border-style:solid;border-width:0}label{display:inline-block}button{border-radius:0}button:focus:not(:focus-visible){outline:0}button,input,optgroup,select,textarea{margin:0;font-family:inherit;font-size:inherit;line-height:inherit}button,select{text-transform:none}[role=button]{cursor:pointer}select{word-wrap:normal}select:disabled{opacity:1}[list]::-webkit-calendar-picker-indicator{display:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]:not(:disabled),[type=reset]:not(:disabled),[type=submit]:not(:disabled),button:not(:disabled){cursor:pointer}::-moz-focus-inner{padding:0;border-style:none}textarea{resize:vertical}fieldset{min-width:0;padding:0;margin:0;border:0}legend{float:left;width:100%;padding:0;margin-bottom:.5rem;font-size:calc(1.275rem + .3vw);line-height:inherit}@media (min-width:1200px){legend{font-size:1.5rem}}legend+*{clear:left}::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-fields-wrapper,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-text,::-webkit-datetime-edit-year-field{padding:0}::-webkit-inner-spin-button{height:auto}[type=search]{outline-offset:-2px;-webkit-appearance:textfield}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-color-swatch-wrapper{padding:0}::file-selector-button{font:inherit}::-webkit-file-upload-button{font:inherit;-webkit-appearance:button}output{display:inline-block}iframe{border:0}summary{display:list-item;cursor:pointer}progress{vertical-align:baseline}[hidden]{display:none!important}</style>
+    <style>/*! syntax-highlighting.css */pre{line-height:125%;}span.linenos{color:inherit; background-color:transparent; padding-left:5px; padding-right:20px;}.pdoc-code .hll{background-color:#ffffcc}.pdoc-code{background:#f8f8f8;}.pdoc-code .c{color:#3D7B7B; font-style:italic}.pdoc-code .err{border:1px solid #FF0000}.pdoc-code .k{color:#008000; font-weight:bold}.pdoc-code .o{color:#666666}.pdoc-code .ch{color:#3D7B7B; font-style:italic}.pdoc-code .cm{color:#3D7B7B; font-style:italic}.pdoc-code .cp{color:#9C6500}.pdoc-code .cpf{color:#3D7B7B; font-style:italic}.pdoc-code .c1{color:#3D7B7B; font-style:italic}.pdoc-code .cs{color:#3D7B7B; font-style:italic}.pdoc-code .gd{color:#A00000}.pdoc-code .ge{font-style:italic}.pdoc-code .gr{color:#E40000}.pdoc-code .gh{color:#000080; font-weight:bold}.pdoc-code .gi{color:#008400}.pdoc-code .go{color:#717171}.pdoc-code .gp{color:#000080; font-weight:bold}.pdoc-code .gs{font-weight:bold}.pdoc-code .gu{color:#800080; font-weight:bold}.pdoc-code .gt{color:#0044DD}.pdoc-code .kc{color:#008000; font-weight:bold}.pdoc-code .kd{color:#008000; font-weight:bold}.pdoc-code .kn{color:#008000; font-weight:bold}.pdoc-code .kp{color:#008000}.pdoc-code .kr{color:#008000; font-weight:bold}.pdoc-code .kt{color:#B00040}.pdoc-code .m{color:#666666}.pdoc-code .s{color:#BA2121}.pdoc-code .na{color:#687822}.pdoc-code .nb{color:#008000}.pdoc-code .nc{color:#0000FF; font-weight:bold}.pdoc-code .no{color:#880000}.pdoc-code .nd{color:#AA22FF}.pdoc-code .ni{color:#717171; font-weight:bold}.pdoc-code .ne{color:#CB3F38; font-weight:bold}.pdoc-code .nf{color:#0000FF}.pdoc-code .nl{color:#767600}.pdoc-code .nn{color:#0000FF; font-weight:bold}.pdoc-code .nt{color:#008000; font-weight:bold}.pdoc-code .nv{color:#19177C}.pdoc-code .ow{color:#AA22FF; font-weight:bold}.pdoc-code .w{color:#bbbbbb}.pdoc-code .mb{color:#666666}.pdoc-code .mf{color:#666666}.pdoc-code .mh{color:#666666}.pdoc-code .mi{color:#666666}.pdoc-code .mo{color:#666666}.pdoc-code .sa{color:#BA2121}.pdoc-code .sb{color:#BA2121}.pdoc-code .sc{color:#BA2121}.pdoc-code .dl{color:#BA2121}.pdoc-code .sd{color:#BA2121; font-style:italic}.pdoc-code .s2{color:#BA2121}.pdoc-code .se{color:#AA5D1F; font-weight:bold}.pdoc-code .sh{color:#BA2121}.pdoc-code .si{color:#A45A77; font-weight:bold}.pdoc-code .sx{color:#008000}.pdoc-code .sr{color:#A45A77}.pdoc-code .s1{color:#BA2121}.pdoc-code .ss{color:#19177C}.pdoc-code .bp{color:#008000}.pdoc-code .fm{color:#0000FF}.pdoc-code .vc{color:#19177C}.pdoc-code .vg{color:#19177C}.pdoc-code .vi{color:#19177C}.pdoc-code .vm{color:#19177C}.pdoc-code .il{color:#666666}</style>
+    <style>/*! theme.css */:root{--pdoc-background:#fff;}.pdoc{--text:#212529;--muted:#6c757d;--link:#3660a5;--link-hover:#1659c5;--code:#f8f8f8;--active:#fff598;--accent:#eee;--accent2:#c1c1c1;--nav-hover:rgba(255, 255, 255, 0.5);--name:#0066BB;--def:#008800;--annotation:#007020;}</style>
+    <style>/*! layout.css */html, body{width:100%;height:100%;}html, main{scroll-behavior:smooth;}body{background-color:var(--pdoc-background);}@media (max-width:769px){#navtoggle{cursor:pointer;position:absolute;width:50px;height:40px;top:1rem;right:1rem;border-color:var(--text);color:var(--text);display:flex;opacity:0.8;z-index:999;}#navtoggle:hover{opacity:1;}#togglestate + div{display:none;}#togglestate:checked + div{display:inherit;}main, header{padding:2rem 3vw;}header + main{margin-top:-3rem;}.git-button{display:none !important;}nav input[type="search"]{max-width:77%;}nav input[type="search"]:first-child{margin-top:-6px;}nav input[type="search"]:valid ~ *{display:none !important;}}@media (min-width:770px){:root{--sidebar-width:clamp(12.5rem, 28vw, 22rem);}nav{position:fixed;overflow:auto;height:100vh;width:var(--sidebar-width);}main, header{padding:3rem 2rem 3rem calc(var(--sidebar-width) + 3rem);width:calc(54rem + var(--sidebar-width));max-width:100%;}header + main{margin-top:-4rem;}#navtoggle{display:none;}}#togglestate{position:absolute;height:0;opacity:0;}nav.pdoc{--pad:clamp(0.5rem, 2vw, 1.75rem);--indent:1.5rem;background-color:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50, 50, 50, .2) inset;padding:0 0 0 var(--pad);overflow-wrap:anywhere;scrollbar-width:thin; scrollbar-color:var(--accent2) transparent; z-index:1}nav.pdoc::-webkit-scrollbar{width:.4rem; }nav.pdoc::-webkit-scrollbar-thumb{background-color:var(--accent2); }nav.pdoc > div{padding:var(--pad) 0;}nav.pdoc .module-list-button{display:inline-flex;align-items:center;color:var(--text);border-color:var(--muted);margin-bottom:1rem;}nav.pdoc .module-list-button:hover{border-color:var(--text);}nav.pdoc input[type=search]{display:block;outline-offset:0;width:calc(100% - var(--pad));}nav.pdoc .logo{max-width:calc(100% - var(--pad));max-height:35vh;display:block;margin:0 auto 1rem;transform:translate(calc(-.5 * var(--pad)), 0);}nav.pdoc ul{list-style:none;padding-left:0;}nav.pdoc > div > ul{margin-left:calc(0px - var(--pad));}nav.pdoc li a{padding:.2rem 0 .2rem calc(var(--pad) + var(--indent));}nav.pdoc > div > ul > li > a{padding-left:var(--pad);}nav.pdoc li{transition:all 100ms;}nav.pdoc li:hover{background-color:var(--nav-hover);}nav.pdoc a, nav.pdoc a:hover{color:var(--text);}nav.pdoc a{display:block;}nav.pdoc > h2:first-of-type{margin-top:1.5rem;}nav.pdoc .class:before{content:"class ";color:var(--muted);}nav.pdoc .function:after{content:"()";color:var(--muted);}nav.pdoc footer:before{content:"";display:block;width:calc(100% - var(--pad));border-top:solid var(--accent2) 1px;margin-top:1.5rem;padding-top:.5rem;}nav.pdoc footer{font-size:small;}</style>
+    <style>/*! content.css */.pdoc{color:var(--text);box-sizing:border-box;line-height:1.5;background:none;}.pdoc .pdoc-button{cursor:pointer;display:inline-block;border:solid black 1px;border-radius:2px;font-size:.75rem;padding:calc(0.5em - 1px) 1em;transition:100ms all;}.pdoc .alert{padding:1rem 1rem 1rem calc(1.5rem + 24px);border:1px solid transparent;border-radius:.25rem;background-repeat:no-repeat;background-position:.75rem center;margin-bottom:1rem;}.pdoc .alert > em{display:none;}.pdoc .alert > *:last-child{margin-bottom:0;}.pdoc .alert.note{color:#084298;background-color:#cfe2ff;border-color:#b6d4fe;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23084298%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2016A8%208%200%201%200%208%200a8%208%200%200%200%200%2016zm.93-9.412-1%204.705c-.07.34.029.533.304.533.194%200%20.487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703%200-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381%202.29-.287zM8%205.5a1%201%200%201%201%200-2%201%201%200%200%201%200%202z%22/%3E%3C/svg%3E");}.pdoc .alert.tip{color:#0a3622;background-color:#d1e7dd;border-color:#a3cfbb;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%230a3622%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2%206a6%206%200%201%201%2010.174%204.31c-.203.196-.359.4-.453.619l-.762%201.769A.5.5%200%200%201%2010.5%2013a.5.5%200%200%201%200%201%20.5.5%200%200%201%200%201l-.224.447a1%201%200%200%201-.894.553H6.618a1%201%200%200%201-.894-.553L5.5%2015a.5.5%200%200%201%200-1%20.5.5%200%200%201%200-1%20.5.5%200%200%201-.46-.302l-.761-1.77a2%202%200%200%200-.453-.618A5.98%205.98%200%200%201%202%206m6-5a5%205%200%200%200-3.479%208.592c.263.254.514.564.676.941L5.83%2012h4.342l.632-1.467c.162-.377.413-.687.676-.941A5%205%200%200%200%208%201%22/%3E%3C/svg%3E");}.pdoc .alert.important{color:#055160;background-color:#cff4fc;border-color:#9eeaf9;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23055160%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M2%200a2%202%200%200%200-2%202v12a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V2a2%202%200%200%200-2-2zm6%204c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%204.995A.905.905%200%200%201%208%204m.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E");}.pdoc .alert.warning{color:#664d03;background-color:#fff3cd;border-color:#ffecb5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23664d03%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.982%201.566a1.13%201.13%200%200%200-1.96%200L.165%2013.233c-.457.778.091%201.767.98%201.767h13.713c.889%200%201.438-.99.98-1.767L8.982%201.566zM8%205c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%205.995A.905.905%200%200%201%208%205zm.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2z%22/%3E%3C/svg%3E");}.pdoc .alert.caution{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M11.46.146A.5.5%200%200%200%2011.107%200H4.893a.5.5%200%200%200-.353.146L.146%204.54A.5.5%200%200%200%200%204.893v6.214a.5.5%200%200%200%20.146.353l4.394%204.394a.5.5%200%200%200%20.353.146h6.214a.5.5%200%200%200%20.353-.146l4.394-4.394a.5.5%200%200%200%20.146-.353V4.893a.5.5%200%200%200-.146-.353zM8%204c.535%200%20.954.462.9.995l-.35%203.507a.552.552%200%200%201-1.1%200L7.1%204.995A.905.905%200%200%201%208%204m.002%206a1%201%200%201%201%200%202%201%201%200%200%201%200-2%22/%3E%3C/svg%3E");}.pdoc .alert.danger{color:#842029;background-color:#f8d7da;border-color:#f5c2c7;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23842029%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.52.359A.5.5%200%200%201%206%200h4a.5.5%200%200%201%20.474.658L8.694%206H12.5a.5.5%200%200%201%20.395.807l-7%209a.5.5%200%200%201-.873-.454L6.823%209.5H3.5a.5.5%200%200%201-.48-.641l2.5-8.5z%22/%3E%3C/svg%3E");}.pdoc .visually-hidden{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0, 0, 0, 0) !important;white-space:nowrap !important;border:0 !important;}.pdoc h1, .pdoc h2, .pdoc h3{font-weight:300;margin:.3em 0;padding:.2em 0;}.pdoc > section:not(.module-info) h1{font-size:1.5rem;font-weight:500;}.pdoc > section:not(.module-info) h2{font-size:1.4rem;font-weight:500;}.pdoc > section:not(.module-info) h3{font-size:1.3rem;font-weight:500;}.pdoc > section:not(.module-info) h4{font-size:1.2rem;}.pdoc > section:not(.module-info) h5{font-size:1.1rem;}.pdoc a{text-decoration:none;color:var(--link);}.pdoc a:hover{color:var(--link-hover);}.pdoc blockquote{margin-left:2rem;}.pdoc pre{border-top:1px solid var(--accent2);border-bottom:1px solid var(--accent2);margin-top:0;margin-bottom:1em;padding:.5rem 0 .5rem .5rem;overflow-x:auto;background-color:var(--code);}.pdoc code{color:var(--text);padding:.2em .4em;margin:0;font-size:85%;background-color:var(--accent);border-radius:6px;}.pdoc a > code{color:inherit;}.pdoc pre > code{display:inline-block;font-size:inherit;background:none;border:none;padding:0;}.pdoc > section:not(.module-info){margin-bottom:1.5rem;}.pdoc .modulename{margin-top:0;font-weight:bold;}.pdoc .modulename a{color:var(--link);transition:100ms all;}.pdoc .git-button{float:right;border:solid var(--link) 1px;}.pdoc .git-button:hover{background-color:var(--link);color:var(--pdoc-background);}.view-source-toggle-state,.view-source-toggle-state ~ .pdoc-code{display:none;}.view-source-toggle-state:checked ~ .pdoc-code{display:block;}.view-source-button{display:inline-block;float:right;font-size:.75rem;line-height:1.5rem;color:var(--muted);padding:0 .4rem 0 1.3rem;cursor:pointer;text-indent:-2px;}.view-source-button > span{visibility:hidden;}.module-info .view-source-button{float:none;display:flex;justify-content:flex-end;margin:-1.2rem .4rem -.2rem 0;}.view-source-button::before{position:absolute;content:"View Source";display:list-item;list-style-type:disclosure-closed;}.view-source-toggle-state:checked ~ .attr .view-source-button::before,.view-source-toggle-state:checked ~ .view-source-button::before{list-style-type:disclosure-open;}.pdoc .docstring{margin-bottom:1.5rem;}.pdoc section:not(.module-info) .docstring{margin-left:clamp(0rem, 5vw - 2rem, 1rem);}.pdoc .docstring .pdoc-code{margin-left:1em;margin-right:1em;}.pdoc h1:target,.pdoc h2:target,.pdoc h3:target,.pdoc h4:target,.pdoc h5:target,.pdoc h6:target,.pdoc .pdoc-code > pre > span:target{background-color:var(--active);box-shadow:-1rem 0 0 0 var(--active);}.pdoc .pdoc-code > pre > span:target{display:block;}.pdoc div:target > .attr,.pdoc section:target > .attr,.pdoc dd:target > a{background-color:var(--active);}.pdoc *{scroll-margin:2rem;}.pdoc .pdoc-code .linenos{user-select:none;}.pdoc .attr:hover{filter:contrast(0.95);}.pdoc section, .pdoc .classattr{position:relative;}.pdoc .headerlink{--width:clamp(1rem, 3vw, 2rem);position:absolute;top:0;left:calc(0rem - var(--width));transition:all 100ms ease-in-out;opacity:0;}.pdoc .headerlink::before{content:"#";display:block;text-align:center;width:var(--width);height:2.3rem;line-height:2.3rem;font-size:1.5rem;}.pdoc .attr:hover ~ .headerlink,.pdoc *:target > .headerlink,.pdoc .headerlink:hover{opacity:1;}.pdoc .attr{display:block;margin:.5rem 0 .5rem;padding:.4rem .4rem .4rem 1rem;background-color:var(--accent);overflow-x:auto;}.pdoc .classattr{margin-left:2rem;}.pdoc .decorator-deprecated{color:#842029;}.pdoc .decorator-deprecated ~ span{filter:grayscale(1) opacity(0.8);}.pdoc .name{color:var(--name);font-weight:bold;}.pdoc .def{color:var(--def);font-weight:bold;}.pdoc .signature{background-color:transparent;}.pdoc .param, .pdoc .return-annotation{white-space:pre;}.pdoc .signature.multiline .param{display:block;}.pdoc .signature.condensed .param{display:inline-block;}.pdoc .annotation{color:var(--annotation);}.pdoc .view-value-toggle-state,.pdoc .view-value-toggle-state ~ .default_value{display:none;}.pdoc .view-value-toggle-state:checked ~ .default_value{display:inherit;}.pdoc .view-value-button{font-size:.5rem;vertical-align:middle;border-style:dashed;margin-top:-0.1rem;}.pdoc .view-value-button:hover{background:white;}.pdoc .view-value-button::before{content:"show";text-align:center;width:2.2em;display:inline-block;}.pdoc .view-value-toggle-state:checked ~ .view-value-button::before{content:"hide";}.pdoc .inherited{margin-left:2rem;}.pdoc .inherited dt{font-weight:700;}.pdoc .inherited dt, .pdoc .inherited dd{display:inline;margin-left:0;margin-bottom:.5rem;}.pdoc .inherited dd:not(:last-child):after{content:", ";}.pdoc .inherited .class:before{content:"class ";}.pdoc .inherited .function a:after{content:"()";}.pdoc .search-result .docstring{overflow:auto;max-height:25vh;}.pdoc .search-result.focused > .attr{background-color:var(--active);}.pdoc .attribution{margin-top:2rem;display:block;opacity:0.5;transition:all 200ms;filter:grayscale(100%);}.pdoc .attribution:hover{opacity:1;filter:grayscale(0%);}.pdoc .attribution img{margin-left:5px;height:27px;vertical-align:bottom;width:50px;transition:all 200ms;}.pdoc table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;}.pdoc table th{font-weight:600;}.pdoc table th, .pdoc table td{padding:6px 13px;border:1px solid var(--accent2);}</style>
+    <style>/*! custom.css */</style></head>
+<body>
+    <nav class="pdoc">
+        <label id="navtoggle" for="togglestate" class="pdoc-button"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke-linecap='round' stroke="currentColor" stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg></label>
+        <input id="togglestate" type="checkbox" aria-hidden="true" tabindex="-1">
+        <div>
+
+            <input type="search" placeholder="Search..." role="searchbox" aria-label="search"
+                   pattern=".+" required>
+
+
+
+            <h2>API Documentation</h2>
+                <ul class="memberlist">
+            <li>
+                    <a class="class" href="#ArmController">ArmController</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#ArmController.__init__">ArmController</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.PAN_ID">PAN_ID</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.TILT_ID">TILT_ID</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.CENTRE_POSITION">CENTRE_POSITION</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.PAN_SPAN">PAN_SPAN</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.TILT_SPAN">TILT_SPAN</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.PAN_SIGN">PAN_SIGN</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#ArmController.TILT_SIGN">TILT_SIGN</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.move_servo">move_servo</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.move_servos">move_servos</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.read_servo_positions">read_servo_positions</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.get_battery_voltage">get_battery_voltage</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.unload_servos">unload_servos</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.point_at">point_at</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#ArmController.close">close</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#TargetSource">TargetSource</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#TargetSource.get_target">get_target</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#TargetSelectionCancelled">TargetSelectionCancelled</a>
+                            <ul class="memberlist">
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#MockClickTarget">MockClickTarget</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#MockClickTarget.__init__">MockClickTarget</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#MockClickTarget.get_target">get_target</a>
+                        </li>
+                        <li>
+                                <a class="function" href="#MockClickTarget.close">close</a>
+                        </li>
+                </ul>
+
+            </li>
+    </ul>
+
+
+
+        <a class="attribution" title="pdoc: Python API documentation generator" href="https://pdoc.dev" target="_blank">
+            built with <span class="visually-hidden">pdoc</span><img
+                alt="pdoc logo"
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20role%3D%22img%22%20aria-label%3D%22pdoc%20logo%22%20width%3D%22300%22%20height%3D%22160%22%20viewBox%3D%220%200%20150%2080%22%3E%3Ctitle%3Epdoc%3C/title%3E%3Cpath%20d%3D%22M132.316%2048.886c.276-4.679%202.342-6.698%204.409-7.982s4.27-1.165%206.751-1.055c1.586.07%203.044.156%204.222-.482%201.142-.619%202.026-1.932%202.162-3.739.268-3.576-1.929-5.368-5.006-5.551s-7.599.524-10.517%201.606c-4.455%201.652-8.588%206.606-9.552%208.992s-2.342%206.193-1.745%2010.873%202.664%209.221%205.878%2011.79%205.878%203.808%2010.103%204.312%203.444.229%206.062.229%205.006-2.202%204.914-4.909-2.296-5.001-4.501-4.863-3.077.505-5.281.229-7.715-2.064-7.899-9.451z%22%20fill%3D%22%23198754%22/%3E%3Ccircle%20cx%3D%22101.504%22%20cy%3D%2248.943%22%20r%3D%2214.208%22%20fill%3D%22none%22%20stroke%3D%22%23198754%22%20stroke-width%3D%229.354%22/%3E%3Cpath%20d%3D%22M87.81.002c-3.637.065-5.001.454-7.014%201.232s-3.443%201.363-6.3%204.282c-1.723%201.76-3.148%205.019-3.776%207.329-.413%201.521-.316%202.63-.316%202.63l-.195%2034.612c.065%205.774-6.755%208.305-9.612%208.37s-9.678-1.038-9.743-9.408%207.128-9.521%208.362-9.521c1.413-.13%202.526-.021%203.718-.016%202.071.009%204.157-.778%204.092-4.671s-4.157-4.736-4.157-4.736c-6.3-.843-11.43%202.206-11.43%202.206S40.917%2038.15%2041.372%2049.634%2051.568%2068.19%2061.311%2068.125s18.316-7.007%2018.445-17.193l.13-22.772c.046-2.291%202.683-3.644%204.476-4.203.745-.232%201.694-.274%201.694-.274l10.457-.13s4.871-.324%207.729-3.114%204.352-6.294%204.352-6.294.974-3.049.13-4.606-.195-1.233-2.792-3.309-8.573-4.477-8.573-4.477S91.447-.063%2087.81.002zM0%2047.169l.065%2028.417S0%2080.127%204.481%2079.997s5.072-3.866%205.049-4.152l-.113-28.482s1.624-7.656%209.937-7.721%2010.002%206.942%2010.002%208.499-.909%2010.51-9.093%2010.51c-.948%200-2.99-.567-4.145-.272-3.919%201-3.194%204.554-3.194%204.554s.065%205.061%207.404%204.996%2018.575-6.034%2018.575-19.074S26.953%2030.04%2019.549%2029.91%201.234%2035.296%200%2047.169z%22%20fill%3D%22%23198754%22/%3E%3Cg%20transform%3D%22matrix%28.325601%200%200%20.325256%20-10.32669%20-45.802786%29%22%3E%3Ccircle%20cx%3D%22297.554%22%20cy%3D%22172.286%22%20r%3D%2216.5%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%22297.709%22%20cy%3D%22172.642%22%20rx%3D%2211.071%22%20ry%3D%2210.871%22%20fill%3D%22%23105a48%22/%3E%3Ccircle%20cx%3D%22304.104%22%20cy%3D%22167.667%22%20r%3D%224.5%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Cpath%20d%3D%22M94.661%2017.032l.893-1.476s.99.714%201.916.925%201.575.114%202.955.114l14.565-.162c1.283-.032%203.085-.762%203.02-3.293s-.373-3.503-.373-3.503l1.283-.487s.52.503.877%201.573.309%201.995.292%202.66-.227%201.541-.227%201.541%201.564-.308%202.359-1.038.823-.779%201.489-1.508.812-.86.812-.86.552-.13.877.26.341.957.065%201.46-1.672%202.206-3.247%203.066-2.76%201.427-3.929%201.768-3.848.73-7.063.714l-10.944-.114s-2.143-.081-3.02-.373-2.241-.973-2.598-1.265z%22%20fill%3D%22%23d36d49%22/%3E%3Cg%20fill%3D%22%23105a48%22%3E%3Cellipse%20cx%3D%2293.052%22%20cy%3D%2243.567%22%20rx%3D%22.869%22%20ry%3D%221.014%22%20transform%3D%22rotate%28341.022%29%22/%3E%3Cellipse%20cx%3D%22104.3%22%20cy%3D%22-16.184%22%20rx%3D%22.865%22%20ry%3D%221.009%22%20transform%3D%22rotate%2814.786%29%22/%3E%3C/g%3E%3C/svg%3E"/>
+        </a>
+</div>
+    </nav>
+    <main class="pdoc">
+            <section class="module-info">
+                    <h1 class="modulename">
+xarm_toolkit    </h1>
+
+                        <div class="docstring"><p>Point a Hiwonder xArm at screen coordinates.</p>
+</div>
+
+                        <input id="mod-xarm_toolkit-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+
+                        <label class="view-source-button" for="mod-xarm_toolkit-view-source"><span>View Source</span></label>
+
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos">1</span></a><span class="sd">"""Point a Hiwonder xArm at screen coordinates."""</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos">2</span></a>
+</span><span id="L-3"><a href="#L-3"><span class="linenos">3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.arm_controller</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArmController</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos">4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.targets</span><span class="w"> </span><span class="kn">import</span> <span class="n">MockClickTarget</span><span class="p">,</span> <span class="n">TargetSelectionCancelled</span><span class="p">,</span> <span class="n">TargetSource</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos">5</span></a>
+</span><span id="L-6"><a href="#L-6"><span class="linenos">6</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ArmController"</span><span class="p">,</span> <span class="s2">"TargetSource"</span><span class="p">,</span> <span class="s2">"TargetSelectionCancelled"</span><span class="p">,</span> <span class="s2">"MockClickTarget"</span><span class="p">]</span>
+</span></pre></div>
+
+
+            </section>
+                <section id="ArmController">
+                            <input id="ArmController-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">ArmController</span>:
+
+                <label class="view-source-button" for="ArmController-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController-7"><a href="#ArmController-7"><span class="linenos">  7</span></a><span class="k">class</span><span class="w"> </span><span class="nc">ArmController</span><span class="p">:</span>
+</span><span id="ArmController-8"><a href="#ArmController-8"><span class="linenos">  8</span></a><span class="w">    </span><span class="sd">"""Wrap the xArm controller and point it at screen coordinates."""</span>
+</span><span id="ArmController-9"><a href="#ArmController-9"><span class="linenos">  9</span></a>
+</span><span id="ArmController-10"><a href="#ArmController-10"><span class="linenos"> 10</span></a>    <span class="n">PAN_ID</span> <span class="o">=</span> <span class="mi">6</span>
+</span><span id="ArmController-11"><a href="#ArmController-11"><span class="linenos"> 11</span></a>    <span class="n">TILT_ID</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span id="ArmController-12"><a href="#ArmController-12"><span class="linenos"> 12</span></a>    <span class="n">CENTRE_POSITION</span> <span class="o">=</span> <span class="mi">500</span>
+</span><span id="ArmController-13"><a href="#ArmController-13"><span class="linenos"> 13</span></a>    <span class="n">PAN_SPAN</span> <span class="o">=</span> <span class="mi">100</span>
+</span><span id="ArmController-14"><a href="#ArmController-14"><span class="linenos"> 14</span></a>    <span class="n">TILT_SPAN</span> <span class="o">=</span> <span class="mi">80</span>
+</span><span id="ArmController-15"><a href="#ArmController-15"><span class="linenos"> 15</span></a>    <span class="c1"># Reference directions until checked on the lab arm.</span>
+</span><span id="ArmController-16"><a href="#ArmController-16"><span class="linenos"> 16</span></a>    <span class="n">PAN_SIGN</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="ArmController-17"><a href="#ArmController-17"><span class="linenos"> 17</span></a>    <span class="n">TILT_SIGN</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="ArmController-18"><a href="#ArmController-18"><span class="linenos"> 18</span></a>
+</span><span id="ArmController-19"><a href="#ArmController-19"><span class="linenos"> 19</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controller</span><span class="p">:</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Controller</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-20"><a href="#ArmController-20"><span class="linenos"> 20</span></a><span class="w">        </span><span class="sd">"""Open the xArm or use a controller supplied for testing.</span>
+</span><span id="ArmController-21"><a href="#ArmController-21"><span class="linenos"> 21</span></a>
+</span><span id="ArmController-22"><a href="#ArmController-22"><span class="linenos"> 22</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-23"><a href="#ArmController-23"><span class="linenos"> 23</span></a><span class="sd">            controller: An existing xarm controller or compatible fake.</span>
+</span><span id="ArmController-24"><a href="#ArmController-24"><span class="linenos"> 24</span></a>
+</span><span id="ArmController-25"><a href="#ArmController-25"><span class="linenos"> 25</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController-26"><a href="#ArmController-26"><span class="linenos"> 26</span></a><span class="sd">            RuntimeError: The selected driver is missing or the USB arm cannot be opened.</span>
+</span><span id="ArmController-27"><a href="#ArmController-27"><span class="linenos"> 27</span></a><span class="sd">        """</span>
+</span><span id="ArmController-28"><a href="#ArmController-28"><span class="linenos"> 28</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span> <span class="o">=</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Servo</span>
+</span><span id="ArmController-29"><a href="#ArmController-29"><span class="linenos"> 29</span></a>        <span class="k">if</span> <span class="n">controller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-30"><a href="#ArmController-30"><span class="linenos"> 30</span></a>            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XARM_SIM"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+</span><span id="ArmController-31"><a href="#ArmController-31"><span class="linenos"> 31</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="ArmController-32"><a href="#ArmController-32"><span class="linenos"> 32</span></a>                    <span class="kn">import</span><span class="w"> </span><span class="nn">xarm_sim</span>
+</span><span id="ArmController-33"><a href="#ArmController-33"><span class="linenos"> 33</span></a>                <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="ArmController-34"><a href="#ArmController-34"><span class="linenos"> 34</span></a>                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Install the teacher's xarm_sim package to use XARM_SIM=1."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="ArmController-35"><a href="#ArmController-35"><span class="linenos"> 35</span></a>
+</span><span id="ArmController-36"><a href="#ArmController-36"><span class="linenos"> 36</span></a>                <span class="n">controller</span> <span class="o">=</span> <span class="n">xarm_sim</span><span class="o">.</span><span class="n">Controller</span><span class="p">(</span><span class="s2">"SIM"</span><span class="p">,</span> <span class="n">action_name</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XARM_SIM_ACTION"</span><span class="p">))</span>
+</span><span id="ArmController-37"><a href="#ArmController-37"><span class="linenos"> 37</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span> <span class="o">=</span> <span class="n">xarm_sim</span><span class="o">.</span><span class="n">Servo</span>
+</span><span id="ArmController-38"><a href="#ArmController-38"><span class="linenos"> 38</span></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="ArmController-39"><a href="#ArmController-39"><span class="linenos"> 39</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="ArmController-40"><a href="#ArmController-40"><span class="linenos"> 40</span></a>                    <span class="n">controller</span> <span class="o">=</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Controller</span><span class="p">(</span><span class="s2">"USB"</span><span class="p">)</span>
+</span><span id="ArmController-41"><a href="#ArmController-41"><span class="linenos"> 41</span></a>                <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="ArmController-42"><a href="#ArmController-42"><span class="linenos"> 42</span></a>                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Could not open the xArm USB HID device."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="ArmController-43"><a href="#ArmController-43"><span class="linenos"> 43</span></a>
+</span><span id="ArmController-44"><a href="#ArmController-44"><span class="linenos"> 44</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span> <span class="o">=</span> <span class="n">controller</span>
+</span><span id="ArmController-45"><a href="#ArmController-45"><span class="linenos"> 45</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="ArmController-46"><a href="#ArmController-46"><span class="linenos"> 46</span></a>
+</span><span id="ArmController-47"><a href="#ArmController-47"><span class="linenos"> 47</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move_servo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-48"><a href="#ArmController-48"><span class="linenos"> 48</span></a><span class="w">        </span><span class="sd">"""Send a move to one servo.</span>
+</span><span id="ArmController-49"><a href="#ArmController-49"><span class="linenos"> 49</span></a>
+</span><span id="ArmController-50"><a href="#ArmController-50"><span class="linenos"> 50</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-51"><a href="#ArmController-51"><span class="linenos"> 51</span></a><span class="sd">            servo_id: The servo to move.</span>
+</span><span id="ArmController-52"><a href="#ArmController-52"><span class="linenos"> 52</span></a><span class="sd">            position: An integer servo position from 0 to 1000.</span>
+</span><span id="ArmController-53"><a href="#ArmController-53"><span class="linenos"> 53</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController-54"><a href="#ArmController-54"><span class="linenos"> 54</span></a>
+</span><span id="ArmController-55"><a href="#ArmController-55"><span class="linenos"> 55</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController-56"><a href="#ArmController-56"><span class="linenos"> 56</span></a><span class="sd">            ValueError: The position or duration is out of range.</span>
+</span><span id="ArmController-57"><a href="#ArmController-57"><span class="linenos"> 57</span></a><span class="sd">        """</span>
+</span><span id="ArmController-58"><a href="#ArmController-58"><span class="linenos"> 58</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">move_servos</span><span class="p">([(</span><span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span><span class="p">)],</span> <span class="n">duration_ms</span><span class="p">)</span>
+</span><span id="ArmController-59"><a href="#ArmController-59"><span class="linenos"> 59</span></a>
+</span><span id="ArmController-60"><a href="#ArmController-60"><span class="linenos"> 60</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move_servos</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">moves</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-61"><a href="#ArmController-61"><span class="linenos"> 61</span></a><span class="w">        </span><span class="sd">"""Send servo moves together in one command.</span>
+</span><span id="ArmController-62"><a href="#ArmController-62"><span class="linenos"> 62</span></a>
+</span><span id="ArmController-63"><a href="#ArmController-63"><span class="linenos"> 63</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-64"><a href="#ArmController-64"><span class="linenos"> 64</span></a><span class="sd">            moves: Pairs of servo IDs and integer positions.</span>
+</span><span id="ArmController-65"><a href="#ArmController-65"><span class="linenos"> 65</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController-66"><a href="#ArmController-66"><span class="linenos"> 66</span></a>
+</span><span id="ArmController-67"><a href="#ArmController-67"><span class="linenos"> 67</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController-68"><a href="#ArmController-68"><span class="linenos"> 68</span></a><span class="sd">            ValueError: The moves are empty or a position or duration is out of range.</span>
+</span><span id="ArmController-69"><a href="#ArmController-69"><span class="linenos"> 69</span></a><span class="sd">        """</span>
+</span><span id="ArmController-70"><a href="#ArmController-70"><span class="linenos"> 70</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">moves</span><span class="p">:</span>
+</span><span id="ArmController-71"><a href="#ArmController-71"><span class="linenos"> 71</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least one servo move is required."</span><span class="p">)</span>
+</span><span id="ArmController-72"><a href="#ArmController-72"><span class="linenos"> 72</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duration_ms</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">duration_ms</span> <span class="o">&lt;=</span> <span class="mi">65535</span><span class="p">:</span>
+</span><span id="ArmController-73"><a href="#ArmController-73"><span class="linenos"> 73</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Duration must be a whole number from 0 to 65535 ms."</span><span class="p">)</span>
+</span><span id="ArmController-74"><a href="#ArmController-74"><span class="linenos"> 74</span></a>
+</span><span id="ArmController-75"><a href="#ArmController-75"><span class="linenos"> 75</span></a>        <span class="n">servos</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="ArmController-76"><a href="#ArmController-76"><span class="linenos"> 76</span></a>        <span class="k">for</span> <span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">moves</span><span class="p">:</span>
+</span><span id="ArmController-77"><a href="#ArmController-77"><span class="linenos"> 77</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">position</span> <span class="o">&lt;=</span> <span class="mi">1000</span><span class="p">:</span>
+</span><span id="ArmController-78"><a href="#ArmController-78"><span class="linenos"> 78</span></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Servo position must be a whole number from 0 to 1000."</span><span class="p">)</span>
+</span><span id="ArmController-79"><a href="#ArmController-79"><span class="linenos"> 79</span></a>            <span class="n">servos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span><span class="p">(</span><span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span><span class="p">))</span>
+</span><span id="ArmController-80"><a href="#ArmController-80"><span class="linenos"> 80</span></a>
+</span><span id="ArmController-81"><a href="#ArmController-81"><span class="linenos"> 81</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="n">servos</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration_ms</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="ArmController-82"><a href="#ArmController-82"><span class="linenos"> 82</span></a>
+</span><span id="ArmController-83"><a href="#ArmController-83"><span class="linenos"> 83</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">read_servo_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+</span><span id="ArmController-84"><a href="#ArmController-84"><span class="linenos"> 84</span></a><span class="w">        </span><span class="sd">"""Read the current position of each requested servo.</span>
+</span><span id="ArmController-85"><a href="#ArmController-85"><span class="linenos"> 85</span></a>
+</span><span id="ArmController-86"><a href="#ArmController-86"><span class="linenos"> 86</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-87"><a href="#ArmController-87"><span class="linenos"> 87</span></a><span class="sd">            servo_ids: IDs to read from the driver.</span>
+</span><span id="ArmController-88"><a href="#ArmController-88"><span class="linenos"> 88</span></a>
+</span><span id="ArmController-89"><a href="#ArmController-89"><span class="linenos"> 89</span></a><span class="sd">        Returns:</span>
+</span><span id="ArmController-90"><a href="#ArmController-90"><span class="linenos"> 90</span></a><span class="sd">            A mapping from each ID to its integer position.</span>
+</span><span id="ArmController-91"><a href="#ArmController-91"><span class="linenos"> 91</span></a><span class="sd">        """</span>
+</span><span id="ArmController-92"><a href="#ArmController-92"><span class="linenos"> 92</span></a>        <span class="n">positions</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="ArmController-93"><a href="#ArmController-93"><span class="linenos"> 93</span></a>        <span class="k">for</span> <span class="n">servo_id</span> <span class="ow">in</span> <span class="n">servo_ids</span><span class="p">:</span>
+</span><span id="ArmController-94"><a href="#ArmController-94"><span class="linenos"> 94</span></a>            <span class="n">positions</span><span class="p">[</span><span class="n">servo_id</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">getPosition</span><span class="p">(</span><span class="n">servo_id</span><span class="p">)</span>
+</span><span id="ArmController-95"><a href="#ArmController-95"><span class="linenos"> 95</span></a>
+</span><span id="ArmController-96"><a href="#ArmController-96"><span class="linenos"> 96</span></a>        <span class="k">return</span> <span class="n">positions</span>
+</span><span id="ArmController-97"><a href="#ArmController-97"><span class="linenos"> 97</span></a>
+</span><span id="ArmController-98"><a href="#ArmController-98"><span class="linenos"> 98</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_battery_voltage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="ArmController-99"><a href="#ArmController-99"><span class="linenos"> 99</span></a><span class="w">        </span><span class="sd">"""Read the arm's battery voltage in volts.</span>
+</span><span id="ArmController-100"><a href="#ArmController-100"><span class="linenos">100</span></a>
+</span><span id="ArmController-101"><a href="#ArmController-101"><span class="linenos">101</span></a><span class="sd">        Returns:</span>
+</span><span id="ArmController-102"><a href="#ArmController-102"><span class="linenos">102</span></a><span class="sd">            The driver's measured voltage.</span>
+</span><span id="ArmController-103"><a href="#ArmController-103"><span class="linenos">103</span></a>
+</span><span id="ArmController-104"><a href="#ArmController-104"><span class="linenos">104</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController-105"><a href="#ArmController-105"><span class="linenos">105</span></a><span class="sd">            RuntimeError: The arm does not reply with a voltage.</span>
+</span><span id="ArmController-106"><a href="#ArmController-106"><span class="linenos">106</span></a><span class="sd">        """</span>
+</span><span id="ArmController-107"><a href="#ArmController-107"><span class="linenos">107</span></a>        <span class="n">voltage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">getBatteryVoltage</span><span class="p">()</span>
+</span><span id="ArmController-108"><a href="#ArmController-108"><span class="linenos">108</span></a>        <span class="k">if</span> <span class="n">voltage</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-109"><a href="#ArmController-109"><span class="linenos">109</span></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The xArm did not return a battery voltage."</span><span class="p">)</span>
+</span><span id="ArmController-110"><a href="#ArmController-110"><span class="linenos">110</span></a>
+</span><span id="ArmController-111"><a href="#ArmController-111"><span class="linenos">111</span></a>        <span class="k">return</span> <span class="n">voltage</span>
+</span><span id="ArmController-112"><a href="#ArmController-112"><span class="linenos">112</span></a>
+</span><span id="ArmController-113"><a href="#ArmController-113"><span class="linenos">113</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">unload_servos</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-114"><a href="#ArmController-114"><span class="linenos">114</span></a><span class="w">        </span><span class="sd">"""Unload the requested servos through the driver.</span>
+</span><span id="ArmController-115"><a href="#ArmController-115"><span class="linenos">115</span></a>
+</span><span id="ArmController-116"><a href="#ArmController-116"><span class="linenos">116</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-117"><a href="#ArmController-117"><span class="linenos">117</span></a><span class="sd">            servo_ids: IDs to unload.</span>
+</span><span id="ArmController-118"><a href="#ArmController-118"><span class="linenos">118</span></a><span class="sd">        """</span>
+</span><span id="ArmController-119"><a href="#ArmController-119"><span class="linenos">119</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">servoOff</span><span class="p">(</span><span class="n">servo_ids</span><span class="p">)</span>
+</span><span id="ArmController-120"><a href="#ArmController-120"><span class="linenos">120</span></a>
+</span><span id="ArmController-121"><a href="#ArmController-121"><span class="linenos">121</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">point_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-122"><a href="#ArmController-122"><span class="linenos">122</span></a><span class="w">        </span><span class="sd">"""Point the pan and tilt servos at a target.</span>
+</span><span id="ArmController-123"><a href="#ArmController-123"><span class="linenos">123</span></a>
+</span><span id="ArmController-124"><a href="#ArmController-124"><span class="linenos">124</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController-125"><a href="#ArmController-125"><span class="linenos">125</span></a><span class="sd">            x: Target x in the shared 800 by 600 pixel space.</span>
+</span><span id="ArmController-126"><a href="#ArmController-126"><span class="linenos">126</span></a><span class="sd">            y: Target y in the shared 800 by 600 pixel space.</span>
+</span><span id="ArmController-127"><a href="#ArmController-127"><span class="linenos">127</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController-128"><a href="#ArmController-128"><span class="linenos">128</span></a>
+</span><span id="ArmController-129"><a href="#ArmController-129"><span class="linenos">129</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController-130"><a href="#ArmController-130"><span class="linenos">130</span></a><span class="sd">            ValueError: The target is outside the shared space or duration is invalid.</span>
+</span><span id="ArmController-131"><a href="#ArmController-131"><span class="linenos">131</span></a><span class="sd">        """</span>
+</span><span id="ArmController-132"><a href="#ArmController-132"><span class="linenos">132</span></a>        <span class="n">pan</span><span class="p">,</span> <span class="n">tilt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_angles</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="ArmController-133"><a href="#ArmController-133"><span class="linenos">133</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">move_servos</span><span class="p">([(</span><span class="bp">self</span><span class="o">.</span><span class="n">PAN_ID</span><span class="p">,</span> <span class="n">pan</span><span class="p">),</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">TILT_ID</span><span class="p">,</span> <span class="n">tilt</span><span class="p">)],</span> <span class="n">duration_ms</span><span class="p">)</span>
+</span><span id="ArmController-134"><a href="#ArmController-134"><span class="linenos">134</span></a>
+</span><span id="ArmController-135"><a href="#ArmController-135"><span class="linenos">135</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_angles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+</span><span id="ArmController-136"><a href="#ArmController-136"><span class="linenos">136</span></a><span class="w">        </span><span class="sd">"""Scale shared pixel coordinates into pan and tilt servo positions."""</span>
+</span><span id="ArmController-137"><a href="#ArmController-137"><span class="linenos">137</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">800</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">y</span> <span class="o">&lt;=</span> <span class="mi">600</span><span class="p">:</span>
+</span><span id="ArmController-138"><a href="#ArmController-138"><span class="linenos">138</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Target must be inside the 800 by 600 space."</span><span class="p">)</span>
+</span><span id="ArmController-139"><a href="#ArmController-139"><span class="linenos">139</span></a>
+</span><span id="ArmController-140"><a href="#ArmController-140"><span class="linenos">140</span></a>        <span class="n">horizontal</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">400</span><span class="p">)</span> <span class="o">/</span> <span class="mi">400</span>
+</span><span id="ArmController-141"><a href="#ArmController-141"><span class="linenos">141</span></a>        <span class="n">vertical</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mi">300</span><span class="p">)</span> <span class="o">/</span> <span class="mi">300</span>
+</span><span id="ArmController-142"><a href="#ArmController-142"><span class="linenos">142</span></a>        <span class="n">pan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">CENTRE_POSITION</span> <span class="o">+</span> <span class="n">horizontal</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">PAN_SPAN</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">PAN_SIGN</span>
+</span><span id="ArmController-143"><a href="#ArmController-143"><span class="linenos">143</span></a>        <span class="n">tilt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">CENTRE_POSITION</span> <span class="o">+</span> <span class="n">vertical</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">TILT_SPAN</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">TILT_SIGN</span>
+</span><span id="ArmController-144"><a href="#ArmController-144"><span class="linenos">144</span></a>        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">pan</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tilt</span><span class="p">)</span>
+</span><span id="ArmController-145"><a href="#ArmController-145"><span class="linenos">145</span></a>
+</span><span id="ArmController-146"><a href="#ArmController-146"><span class="linenos">146</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-147"><a href="#ArmController-147"><span class="linenos">147</span></a><span class="w">        </span><span class="sd">"""Release the USB device if one was opened."""</span>
+</span><span id="ArmController-148"><a href="#ArmController-148"><span class="linenos">148</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+</span><span id="ArmController-149"><a href="#ArmController-149"><span class="linenos">149</span></a>            <span class="c1"># xarm 0.0.4 has no public close method.</span>
+</span><span id="ArmController-150"><a href="#ArmController-150"><span class="linenos">150</span></a>            <span class="n">device</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">_device</span>
+</span><span id="ArmController-151"><a href="#ArmController-151"><span class="linenos">151</span></a>            <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-152"><a href="#ArmController-152"><span class="linenos">152</span></a>                <span class="n">device</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="ArmController-153"><a href="#ArmController-153"><span class="linenos">153</span></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span id="ArmController-154"><a href="#ArmController-154"><span class="linenos">154</span></a>
+</span><span id="ArmController-155"><a href="#ArmController-155"><span class="linenos">155</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ArmController"</span><span class="p">:</span>
+</span><span id="ArmController-156"><a href="#ArmController-156"><span class="linenos">156</span></a><span class="w">        </span><span class="sd">"""Return this wrapper for use in a with block."""</span>
+</span><span id="ArmController-157"><a href="#ArmController-157"><span class="linenos">157</span></a>        <span class="k">return</span> <span class="bp">self</span>
+</span><span id="ArmController-158"><a href="#ArmController-158"><span class="linenos">158</span></a>
+</span><span id="ArmController-159"><a href="#ArmController-159"><span class="linenos">159</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">traceback</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController-160"><a href="#ArmController-160"><span class="linenos">160</span></a><span class="w">        </span><span class="sd">"""Close the controller on leaving a with block."""</span>
+</span><span id="ArmController-161"><a href="#ArmController-161"><span class="linenos">161</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Wrap the xArm controller and point it at screen coordinates.</p>
+</div>
+
+
+                            <div id="ArmController.__init__" class="classattr">
+                                        <input id="ArmController.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="name">ArmController</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">controller</span><span class="p">:</span> <span class="n">xarm</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">Controller</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>)</span>
+
+                <label class="view-source-button" for="ArmController.__init__-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.__init__"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.__init__-19"><a href="#ArmController.__init__-19"><span class="linenos">19</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controller</span><span class="p">:</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Controller</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.__init__-20"><a href="#ArmController.__init__-20"><span class="linenos">20</span></a><span class="w">        </span><span class="sd">"""Open the xArm or use a controller supplied for testing.</span>
+</span><span id="ArmController.__init__-21"><a href="#ArmController.__init__-21"><span class="linenos">21</span></a>
+</span><span id="ArmController.__init__-22"><a href="#ArmController.__init__-22"><span class="linenos">22</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.__init__-23"><a href="#ArmController.__init__-23"><span class="linenos">23</span></a><span class="sd">            controller: An existing xarm controller or compatible fake.</span>
+</span><span id="ArmController.__init__-24"><a href="#ArmController.__init__-24"><span class="linenos">24</span></a>
+</span><span id="ArmController.__init__-25"><a href="#ArmController.__init__-25"><span class="linenos">25</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController.__init__-26"><a href="#ArmController.__init__-26"><span class="linenos">26</span></a><span class="sd">            RuntimeError: The selected driver is missing or the USB arm cannot be opened.</span>
+</span><span id="ArmController.__init__-27"><a href="#ArmController.__init__-27"><span class="linenos">27</span></a><span class="sd">        """</span>
+</span><span id="ArmController.__init__-28"><a href="#ArmController.__init__-28"><span class="linenos">28</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span> <span class="o">=</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Servo</span>
+</span><span id="ArmController.__init__-29"><a href="#ArmController.__init__-29"><span class="linenos">29</span></a>        <span class="k">if</span> <span class="n">controller</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.__init__-30"><a href="#ArmController.__init__-30"><span class="linenos">30</span></a>            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XARM_SIM"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+</span><span id="ArmController.__init__-31"><a href="#ArmController.__init__-31"><span class="linenos">31</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="ArmController.__init__-32"><a href="#ArmController.__init__-32"><span class="linenos">32</span></a>                    <span class="kn">import</span><span class="w"> </span><span class="nn">xarm_sim</span>
+</span><span id="ArmController.__init__-33"><a href="#ArmController.__init__-33"><span class="linenos">33</span></a>                <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="ArmController.__init__-34"><a href="#ArmController.__init__-34"><span class="linenos">34</span></a>                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Install the teacher's xarm_sim package to use XARM_SIM=1."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="ArmController.__init__-35"><a href="#ArmController.__init__-35"><span class="linenos">35</span></a>
+</span><span id="ArmController.__init__-36"><a href="#ArmController.__init__-36"><span class="linenos">36</span></a>                <span class="n">controller</span> <span class="o">=</span> <span class="n">xarm_sim</span><span class="o">.</span><span class="n">Controller</span><span class="p">(</span><span class="s2">"SIM"</span><span class="p">,</span> <span class="n">action_name</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"XARM_SIM_ACTION"</span><span class="p">))</span>
+</span><span id="ArmController.__init__-37"><a href="#ArmController.__init__-37"><span class="linenos">37</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span> <span class="o">=</span> <span class="n">xarm_sim</span><span class="o">.</span><span class="n">Servo</span>
+</span><span id="ArmController.__init__-38"><a href="#ArmController.__init__-38"><span class="linenos">38</span></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="ArmController.__init__-39"><a href="#ArmController.__init__-39"><span class="linenos">39</span></a>                <span class="k">try</span><span class="p">:</span>
+</span><span id="ArmController.__init__-40"><a href="#ArmController.__init__-40"><span class="linenos">40</span></a>                    <span class="n">controller</span> <span class="o">=</span> <span class="n">xarm</span><span class="o">.</span><span class="n">Controller</span><span class="p">(</span><span class="s2">"USB"</span><span class="p">)</span>
+</span><span id="ArmController.__init__-41"><a href="#ArmController.__init__-41"><span class="linenos">41</span></a>                <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="ArmController.__init__-42"><a href="#ArmController.__init__-42"><span class="linenos">42</span></a>                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Could not open the xArm USB HID device."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="ArmController.__init__-43"><a href="#ArmController.__init__-43"><span class="linenos">43</span></a>
+</span><span id="ArmController.__init__-44"><a href="#ArmController.__init__-44"><span class="linenos">44</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span> <span class="o">=</span> <span class="n">controller</span>
+</span><span id="ArmController.__init__-45"><a href="#ArmController.__init__-45"><span class="linenos">45</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">False</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Open the xArm or use a controller supplied for testing.</p>
+
+<p>Args:
+    controller: An existing xarm controller or compatible fake.</p>
+
+<p>Raises:
+    RuntimeError: The selected driver is missing or the USB arm cannot be opened.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.PAN_ID" class="classattr">
+                                <div class="attr variable">
+            <span class="name">PAN_ID</span>        =
+<span class="default_value">6</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.PAN_ID"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.TILT_ID" class="classattr">
+                                <div class="attr variable">
+            <span class="name">TILT_ID</span>        =
+<span class="default_value">5</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.TILT_ID"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.CENTRE_POSITION" class="classattr">
+                                <div class="attr variable">
+            <span class="name">CENTRE_POSITION</span>        =
+<span class="default_value">500</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.CENTRE_POSITION"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.PAN_SPAN" class="classattr">
+                                <div class="attr variable">
+            <span class="name">PAN_SPAN</span>        =
+<span class="default_value">100</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.PAN_SPAN"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.TILT_SPAN" class="classattr">
+                                <div class="attr variable">
+            <span class="name">TILT_SPAN</span>        =
+<span class="default_value">80</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.TILT_SPAN"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.PAN_SIGN" class="classattr">
+                                <div class="attr variable">
+            <span class="name">PAN_SIGN</span>        =
+<span class="default_value">1</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.PAN_SIGN"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.TILT_SIGN" class="classattr">
+                                <div class="attr variable">
+            <span class="name">TILT_SIGN</span>        =
+<span class="default_value">1</span>
+
+        
+    </div>
+    <a class="headerlink" href="#ArmController.TILT_SIGN"></a>
+    
+    
+
+                            </div>
+                            <div id="ArmController.move_servo" class="classattr">
+                                        <input id="ArmController.move_servo-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">move_servo</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">servo_id</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">position</span><span class="p">:</span> <span class="nb">int</span>, </span><span class="param"><span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.move_servo-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.move_servo"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.move_servo-47"><a href="#ArmController.move_servo-47"><span class="linenos">47</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move_servo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.move_servo-48"><a href="#ArmController.move_servo-48"><span class="linenos">48</span></a><span class="w">        </span><span class="sd">"""Send a move to one servo.</span>
+</span><span id="ArmController.move_servo-49"><a href="#ArmController.move_servo-49"><span class="linenos">49</span></a>
+</span><span id="ArmController.move_servo-50"><a href="#ArmController.move_servo-50"><span class="linenos">50</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.move_servo-51"><a href="#ArmController.move_servo-51"><span class="linenos">51</span></a><span class="sd">            servo_id: The servo to move.</span>
+</span><span id="ArmController.move_servo-52"><a href="#ArmController.move_servo-52"><span class="linenos">52</span></a><span class="sd">            position: An integer servo position from 0 to 1000.</span>
+</span><span id="ArmController.move_servo-53"><a href="#ArmController.move_servo-53"><span class="linenos">53</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController.move_servo-54"><a href="#ArmController.move_servo-54"><span class="linenos">54</span></a>
+</span><span id="ArmController.move_servo-55"><a href="#ArmController.move_servo-55"><span class="linenos">55</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController.move_servo-56"><a href="#ArmController.move_servo-56"><span class="linenos">56</span></a><span class="sd">            ValueError: The position or duration is out of range.</span>
+</span><span id="ArmController.move_servo-57"><a href="#ArmController.move_servo-57"><span class="linenos">57</span></a><span class="sd">        """</span>
+</span><span id="ArmController.move_servo-58"><a href="#ArmController.move_servo-58"><span class="linenos">58</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">move_servos</span><span class="p">([(</span><span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span><span class="p">)],</span> <span class="n">duration_ms</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Send a move to one servo.</p>
+
+<p>Args:
+    servo_id: The servo to move.
+    position: An integer servo position from 0 to 1000.
+    duration_ms: Movement time in milliseconds.</p>
+
+<p>Raises:
+    ValueError: The position or duration is out of range.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.move_servos" class="classattr">
+                                        <input id="ArmController.move_servos-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">move_servos</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">moves</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span>, </span><span class="param"><span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.move_servos-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.move_servos"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.move_servos-60"><a href="#ArmController.move_servos-60"><span class="linenos">60</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">move_servos</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">moves</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.move_servos-61"><a href="#ArmController.move_servos-61"><span class="linenos">61</span></a><span class="w">        </span><span class="sd">"""Send servo moves together in one command.</span>
+</span><span id="ArmController.move_servos-62"><a href="#ArmController.move_servos-62"><span class="linenos">62</span></a>
+</span><span id="ArmController.move_servos-63"><a href="#ArmController.move_servos-63"><span class="linenos">63</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.move_servos-64"><a href="#ArmController.move_servos-64"><span class="linenos">64</span></a><span class="sd">            moves: Pairs of servo IDs and integer positions.</span>
+</span><span id="ArmController.move_servos-65"><a href="#ArmController.move_servos-65"><span class="linenos">65</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController.move_servos-66"><a href="#ArmController.move_servos-66"><span class="linenos">66</span></a>
+</span><span id="ArmController.move_servos-67"><a href="#ArmController.move_servos-67"><span class="linenos">67</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController.move_servos-68"><a href="#ArmController.move_servos-68"><span class="linenos">68</span></a><span class="sd">            ValueError: The moves are empty or a position or duration is out of range.</span>
+</span><span id="ArmController.move_servos-69"><a href="#ArmController.move_servos-69"><span class="linenos">69</span></a><span class="sd">        """</span>
+</span><span id="ArmController.move_servos-70"><a href="#ArmController.move_servos-70"><span class="linenos">70</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">moves</span><span class="p">:</span>
+</span><span id="ArmController.move_servos-71"><a href="#ArmController.move_servos-71"><span class="linenos">71</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"At least one servo move is required."</span><span class="p">)</span>
+</span><span id="ArmController.move_servos-72"><a href="#ArmController.move_servos-72"><span class="linenos">72</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">duration_ms</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">duration_ms</span> <span class="o">&lt;=</span> <span class="mi">65535</span><span class="p">:</span>
+</span><span id="ArmController.move_servos-73"><a href="#ArmController.move_servos-73"><span class="linenos">73</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Duration must be a whole number from 0 to 65535 ms."</span><span class="p">)</span>
+</span><span id="ArmController.move_servos-74"><a href="#ArmController.move_servos-74"><span class="linenos">74</span></a>
+</span><span id="ArmController.move_servos-75"><a href="#ArmController.move_servos-75"><span class="linenos">75</span></a>        <span class="n">servos</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="ArmController.move_servos-76"><a href="#ArmController.move_servos-76"><span class="linenos">76</span></a>        <span class="k">for</span> <span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">moves</span><span class="p">:</span>
+</span><span id="ArmController.move_servos-77"><a href="#ArmController.move_servos-77"><span class="linenos">77</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">position</span> <span class="o">&lt;=</span> <span class="mi">1000</span><span class="p">:</span>
+</span><span id="ArmController.move_servos-78"><a href="#ArmController.move_servos-78"><span class="linenos">78</span></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Servo position must be a whole number from 0 to 1000."</span><span class="p">)</span>
+</span><span id="ArmController.move_servos-79"><a href="#ArmController.move_servos-79"><span class="linenos">79</span></a>            <span class="n">servos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_servo_type</span><span class="p">(</span><span class="n">servo_id</span><span class="p">,</span> <span class="n">position</span><span class="p">))</span>
+</span><span id="ArmController.move_servos-80"><a href="#ArmController.move_servos-80"><span class="linenos">80</span></a>
+</span><span id="ArmController.move_servos-81"><a href="#ArmController.move_servos-81"><span class="linenos">81</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">setPosition</span><span class="p">(</span><span class="n">servos</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="n">duration_ms</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Send servo moves together in one command.</p>
+
+<p>Args:
+    moves: Pairs of servo IDs and integer positions.
+    duration_ms: Movement time in milliseconds.</p>
+
+<p>Raises:
+    ValueError: The moves are empty or a position or duration is out of range.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.read_servo_positions" class="classattr">
+                                        <input id="ArmController.read_servo_positions-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">read_servo_positions</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span></span><span class="return-annotation">) -> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.read_servo_positions-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.read_servo_positions"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.read_servo_positions-83"><a href="#ArmController.read_servo_positions-83"><span class="linenos">83</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">read_servo_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+</span><span id="ArmController.read_servo_positions-84"><a href="#ArmController.read_servo_positions-84"><span class="linenos">84</span></a><span class="w">        </span><span class="sd">"""Read the current position of each requested servo.</span>
+</span><span id="ArmController.read_servo_positions-85"><a href="#ArmController.read_servo_positions-85"><span class="linenos">85</span></a>
+</span><span id="ArmController.read_servo_positions-86"><a href="#ArmController.read_servo_positions-86"><span class="linenos">86</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.read_servo_positions-87"><a href="#ArmController.read_servo_positions-87"><span class="linenos">87</span></a><span class="sd">            servo_ids: IDs to read from the driver.</span>
+</span><span id="ArmController.read_servo_positions-88"><a href="#ArmController.read_servo_positions-88"><span class="linenos">88</span></a>
+</span><span id="ArmController.read_servo_positions-89"><a href="#ArmController.read_servo_positions-89"><span class="linenos">89</span></a><span class="sd">        Returns:</span>
+</span><span id="ArmController.read_servo_positions-90"><a href="#ArmController.read_servo_positions-90"><span class="linenos">90</span></a><span class="sd">            A mapping from each ID to its integer position.</span>
+</span><span id="ArmController.read_servo_positions-91"><a href="#ArmController.read_servo_positions-91"><span class="linenos">91</span></a><span class="sd">        """</span>
+</span><span id="ArmController.read_servo_positions-92"><a href="#ArmController.read_servo_positions-92"><span class="linenos">92</span></a>        <span class="n">positions</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="ArmController.read_servo_positions-93"><a href="#ArmController.read_servo_positions-93"><span class="linenos">93</span></a>        <span class="k">for</span> <span class="n">servo_id</span> <span class="ow">in</span> <span class="n">servo_ids</span><span class="p">:</span>
+</span><span id="ArmController.read_servo_positions-94"><a href="#ArmController.read_servo_positions-94"><span class="linenos">94</span></a>            <span class="n">positions</span><span class="p">[</span><span class="n">servo_id</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">getPosition</span><span class="p">(</span><span class="n">servo_id</span><span class="p">)</span>
+</span><span id="ArmController.read_servo_positions-95"><a href="#ArmController.read_servo_positions-95"><span class="linenos">95</span></a>
+</span><span id="ArmController.read_servo_positions-96"><a href="#ArmController.read_servo_positions-96"><span class="linenos">96</span></a>        <span class="k">return</span> <span class="n">positions</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Read the current position of each requested servo.</p>
+
+<p>Args:
+    servo_ids: IDs to read from the driver.</p>
+
+<p>Returns:
+    A mapping from each ID to its integer position.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.get_battery_voltage" class="classattr">
+                                        <input id="ArmController.get_battery_voltage-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">get_battery_voltage</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="nb">float</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.get_battery_voltage-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.get_battery_voltage"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.get_battery_voltage-98"><a href="#ArmController.get_battery_voltage-98"><span class="linenos"> 98</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_battery_voltage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span id="ArmController.get_battery_voltage-99"><a href="#ArmController.get_battery_voltage-99"><span class="linenos"> 99</span></a><span class="w">        </span><span class="sd">"""Read the arm's battery voltage in volts.</span>
+</span><span id="ArmController.get_battery_voltage-100"><a href="#ArmController.get_battery_voltage-100"><span class="linenos">100</span></a>
+</span><span id="ArmController.get_battery_voltage-101"><a href="#ArmController.get_battery_voltage-101"><span class="linenos">101</span></a><span class="sd">        Returns:</span>
+</span><span id="ArmController.get_battery_voltage-102"><a href="#ArmController.get_battery_voltage-102"><span class="linenos">102</span></a><span class="sd">            The driver's measured voltage.</span>
+</span><span id="ArmController.get_battery_voltage-103"><a href="#ArmController.get_battery_voltage-103"><span class="linenos">103</span></a>
+</span><span id="ArmController.get_battery_voltage-104"><a href="#ArmController.get_battery_voltage-104"><span class="linenos">104</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController.get_battery_voltage-105"><a href="#ArmController.get_battery_voltage-105"><span class="linenos">105</span></a><span class="sd">            RuntimeError: The arm does not reply with a voltage.</span>
+</span><span id="ArmController.get_battery_voltage-106"><a href="#ArmController.get_battery_voltage-106"><span class="linenos">106</span></a><span class="sd">        """</span>
+</span><span id="ArmController.get_battery_voltage-107"><a href="#ArmController.get_battery_voltage-107"><span class="linenos">107</span></a>        <span class="n">voltage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">getBatteryVoltage</span><span class="p">()</span>
+</span><span id="ArmController.get_battery_voltage-108"><a href="#ArmController.get_battery_voltage-108"><span class="linenos">108</span></a>        <span class="k">if</span> <span class="n">voltage</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.get_battery_voltage-109"><a href="#ArmController.get_battery_voltage-109"><span class="linenos">109</span></a>            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"The xArm did not return a battery voltage."</span><span class="p">)</span>
+</span><span id="ArmController.get_battery_voltage-110"><a href="#ArmController.get_battery_voltage-110"><span class="linenos">110</span></a>
+</span><span id="ArmController.get_battery_voltage-111"><a href="#ArmController.get_battery_voltage-111"><span class="linenos">111</span></a>        <span class="k">return</span> <span class="n">voltage</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Read the arm's battery voltage in volts.</p>
+
+<p>Returns:
+    The driver's measured voltage.</p>
+
+<p>Raises:
+    RuntimeError: The arm does not reply with a voltage.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.unload_servos" class="classattr">
+                                        <input id="ArmController.unload_servos-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">unload_servos</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.unload_servos-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.unload_servos"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.unload_servos-113"><a href="#ArmController.unload_servos-113"><span class="linenos">113</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">unload_servos</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">servo_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.unload_servos-114"><a href="#ArmController.unload_servos-114"><span class="linenos">114</span></a><span class="w">        </span><span class="sd">"""Unload the requested servos through the driver.</span>
+</span><span id="ArmController.unload_servos-115"><a href="#ArmController.unload_servos-115"><span class="linenos">115</span></a>
+</span><span id="ArmController.unload_servos-116"><a href="#ArmController.unload_servos-116"><span class="linenos">116</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.unload_servos-117"><a href="#ArmController.unload_servos-117"><span class="linenos">117</span></a><span class="sd">            servo_ids: IDs to unload.</span>
+</span><span id="ArmController.unload_servos-118"><a href="#ArmController.unload_servos-118"><span class="linenos">118</span></a><span class="sd">        """</span>
+</span><span id="ArmController.unload_servos-119"><a href="#ArmController.unload_servos-119"><span class="linenos">119</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">servoOff</span><span class="p">(</span><span class="n">servo_ids</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Unload the requested servos through the driver.</p>
+
+<p>Args:
+    servo_ids: IDs to unload.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.point_at" class="classattr">
+                                        <input id="ArmController.point_at-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">point_at</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">x</span><span class="p">:</span> <span class="nb">float</span>, </span><span class="param"><span class="n">y</span><span class="p">:</span> <span class="nb">float</span>, </span><span class="param"><span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.point_at-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.point_at"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.point_at-121"><a href="#ArmController.point_at-121"><span class="linenos">121</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">point_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">duration_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">500</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.point_at-122"><a href="#ArmController.point_at-122"><span class="linenos">122</span></a><span class="w">        </span><span class="sd">"""Point the pan and tilt servos at a target.</span>
+</span><span id="ArmController.point_at-123"><a href="#ArmController.point_at-123"><span class="linenos">123</span></a>
+</span><span id="ArmController.point_at-124"><a href="#ArmController.point_at-124"><span class="linenos">124</span></a><span class="sd">        Args:</span>
+</span><span id="ArmController.point_at-125"><a href="#ArmController.point_at-125"><span class="linenos">125</span></a><span class="sd">            x: Target x in the shared 800 by 600 pixel space.</span>
+</span><span id="ArmController.point_at-126"><a href="#ArmController.point_at-126"><span class="linenos">126</span></a><span class="sd">            y: Target y in the shared 800 by 600 pixel space.</span>
+</span><span id="ArmController.point_at-127"><a href="#ArmController.point_at-127"><span class="linenos">127</span></a><span class="sd">            duration_ms: Movement time in milliseconds.</span>
+</span><span id="ArmController.point_at-128"><a href="#ArmController.point_at-128"><span class="linenos">128</span></a>
+</span><span id="ArmController.point_at-129"><a href="#ArmController.point_at-129"><span class="linenos">129</span></a><span class="sd">        Raises:</span>
+</span><span id="ArmController.point_at-130"><a href="#ArmController.point_at-130"><span class="linenos">130</span></a><span class="sd">            ValueError: The target is outside the shared space or duration is invalid.</span>
+</span><span id="ArmController.point_at-131"><a href="#ArmController.point_at-131"><span class="linenos">131</span></a><span class="sd">        """</span>
+</span><span id="ArmController.point_at-132"><a href="#ArmController.point_at-132"><span class="linenos">132</span></a>        <span class="n">pan</span><span class="p">,</span> <span class="n">tilt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_angles</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="ArmController.point_at-133"><a href="#ArmController.point_at-133"><span class="linenos">133</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">move_servos</span><span class="p">([(</span><span class="bp">self</span><span class="o">.</span><span class="n">PAN_ID</span><span class="p">,</span> <span class="n">pan</span><span class="p">),</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">TILT_ID</span><span class="p">,</span> <span class="n">tilt</span><span class="p">)],</span> <span class="n">duration_ms</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Point the pan and tilt servos at a target.</p>
+
+<p>Args:
+    x: Target x in the shared 800 by 600 pixel space.
+    y: Target y in the shared 800 by 600 pixel space.
+    duration_ms: Movement time in milliseconds.</p>
+
+<p>Raises:
+    ValueError: The target is outside the shared space or duration is invalid.</p>
+</div>
+
+
+                            </div>
+                            <div id="ArmController.close" class="classattr">
+                                        <input id="ArmController.close-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">close</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="ArmController.close-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#ArmController.close"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="ArmController.close-146"><a href="#ArmController.close-146"><span class="linenos">146</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.close-147"><a href="#ArmController.close-147"><span class="linenos">147</span></a><span class="w">        </span><span class="sd">"""Release the USB device if one was opened."""</span>
+</span><span id="ArmController.close-148"><a href="#ArmController.close-148"><span class="linenos">148</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span><span class="p">:</span>
+</span><span id="ArmController.close-149"><a href="#ArmController.close-149"><span class="linenos">149</span></a>            <span class="c1"># xarm 0.0.4 has no public close method.</span>
+</span><span id="ArmController.close-150"><a href="#ArmController.close-150"><span class="linenos">150</span></a>            <span class="n">device</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_controller</span><span class="o">.</span><span class="n">_device</span>
+</span><span id="ArmController.close-151"><a href="#ArmController.close-151"><span class="linenos">151</span></a>            <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="ArmController.close-152"><a href="#ArmController.close-152"><span class="linenos">152</span></a>                <span class="n">device</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="ArmController.close-153"><a href="#ArmController.close-153"><span class="linenos">153</span></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_closed</span> <span class="o">=</span> <span class="kc">True</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Release the USB device if one was opened.</p>
+</div>
+
+
+                            </div>
+                </section>
+                <section id="TargetSource">
+                            <input id="TargetSource-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">TargetSource</span><wbr>(<span class="base">abc.ABC</span>):
+
+                <label class="view-source-button" for="TargetSource-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#TargetSource"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="TargetSource-9"><a href="#TargetSource-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">TargetSource</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+</span><span id="TargetSource-10"><a href="#TargetSource-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Supply targets in the shared 800 by 600 pixel space."""</span>
+</span><span id="TargetSource-11"><a href="#TargetSource-11"><span class="linenos">11</span></a>
+</span><span id="TargetSource-12"><a href="#TargetSource-12"><span class="linenos">12</span></a>    <span class="nd">@abstractmethod</span>
+</span><span id="TargetSource-13"><a href="#TargetSource-13"><span class="linenos">13</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="TargetSource-14"><a href="#TargetSource-14"><span class="linenos">14</span></a><span class="w">        </span><span class="sd">"""Return the next target as two floats.</span>
+</span><span id="TargetSource-15"><a href="#TargetSource-15"><span class="linenos">15</span></a>
+</span><span id="TargetSource-16"><a href="#TargetSource-16"><span class="linenos">16</span></a><span class="sd">        The origin is top left, x grows rightwards and y grows downwards.</span>
+</span><span id="TargetSource-17"><a href="#TargetSource-17"><span class="linenos">17</span></a>
+</span><span id="TargetSource-18"><a href="#TargetSource-18"><span class="linenos">18</span></a><span class="sd">        Returns:</span>
+</span><span id="TargetSource-19"><a href="#TargetSource-19"><span class="linenos">19</span></a><span class="sd">            The target's x and y in the shared pixel space.</span>
+</span><span id="TargetSource-20"><a href="#TargetSource-20"><span class="linenos">20</span></a>
+</span><span id="TargetSource-21"><a href="#TargetSource-21"><span class="linenos">21</span></a><span class="sd">        Raises:</span>
+</span><span id="TargetSource-22"><a href="#TargetSource-22"><span class="linenos">22</span></a><span class="sd">            TargetSelectionCancelled: The source stops or has no remaining target.</span>
+</span><span id="TargetSource-23"><a href="#TargetSource-23"><span class="linenos">23</span></a><span class="sd">        """</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Supply targets in the shared 800 by 600 pixel space.</p>
+</div>
+
+
+                            <div id="TargetSource.get_target" class="classattr">
+                                        <input id="TargetSource.get_target-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+                    <div class="decorator decorator-abstractmethod">@abstractmethod</div>
+
+        <span class="def">def</span>
+        <span class="name">get_target</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="TargetSource.get_target-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#TargetSource.get_target"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="TargetSource.get_target-12"><a href="#TargetSource.get_target-12"><span class="linenos">12</span></a>    <span class="nd">@abstractmethod</span>
+</span><span id="TargetSource.get_target-13"><a href="#TargetSource.get_target-13"><span class="linenos">13</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="TargetSource.get_target-14"><a href="#TargetSource.get_target-14"><span class="linenos">14</span></a><span class="w">        </span><span class="sd">"""Return the next target as two floats.</span>
+</span><span id="TargetSource.get_target-15"><a href="#TargetSource.get_target-15"><span class="linenos">15</span></a>
+</span><span id="TargetSource.get_target-16"><a href="#TargetSource.get_target-16"><span class="linenos">16</span></a><span class="sd">        The origin is top left, x grows rightwards and y grows downwards.</span>
+</span><span id="TargetSource.get_target-17"><a href="#TargetSource.get_target-17"><span class="linenos">17</span></a>
+</span><span id="TargetSource.get_target-18"><a href="#TargetSource.get_target-18"><span class="linenos">18</span></a><span class="sd">        Returns:</span>
+</span><span id="TargetSource.get_target-19"><a href="#TargetSource.get_target-19"><span class="linenos">19</span></a><span class="sd">            The target's x and y in the shared pixel space.</span>
+</span><span id="TargetSource.get_target-20"><a href="#TargetSource.get_target-20"><span class="linenos">20</span></a>
+</span><span id="TargetSource.get_target-21"><a href="#TargetSource.get_target-21"><span class="linenos">21</span></a><span class="sd">        Raises:</span>
+</span><span id="TargetSource.get_target-22"><a href="#TargetSource.get_target-22"><span class="linenos">22</span></a><span class="sd">            TargetSelectionCancelled: The source stops or has no remaining target.</span>
+</span><span id="TargetSource.get_target-23"><a href="#TargetSource.get_target-23"><span class="linenos">23</span></a><span class="sd">        """</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Return the next target as two floats.</p>
+
+<p>The origin is top left, x grows rightwards and y grows downwards.</p>
+
+<p>Returns:
+    The target's x and y in the shared pixel space.</p>
+
+<p>Raises:
+    TargetSelectionCancelled: The source stops or has no remaining target.</p>
+</div>
+
+
+                            </div>
+                </section>
+                <section id="TargetSelectionCancelled">
+                            <input id="TargetSelectionCancelled-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">TargetSelectionCancelled</span><wbr>(<span class="base">builtins.RuntimeError</span>):
+
+                <label class="view-source-button" for="TargetSelectionCancelled-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#TargetSelectionCancelled"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="TargetSelectionCancelled-5"><a href="#TargetSelectionCancelled-5"><span class="linenos">5</span></a><span class="k">class</span><span class="w"> </span><span class="nc">TargetSelectionCancelled</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
+</span><span id="TargetSelectionCancelled-6"><a href="#TargetSelectionCancelled-6"><span class="linenos">6</span></a><span class="w">    </span><span class="sd">"""Signal that the source has stopped providing targets."""</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Signal that the source has stopped providing targets.</p>
+</div>
+
+
+                </section>
+                <section id="MockClickTarget">
+                            <input id="MockClickTarget-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">MockClickTarget</span><wbr>(<span class="base"><a href="#TargetSource">xarm_toolkit.TargetSource</a></span>):
+
+                <label class="view-source-button" for="MockClickTarget-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MockClickTarget"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MockClickTarget-9"><a href="#MockClickTarget-9"><span class="linenos"> 9</span></a><span class="k">class</span><span class="w"> </span><span class="nc">MockClickTarget</span><span class="p">(</span><span class="n">TargetSource</span><span class="p">):</span>
+</span><span id="MockClickTarget-10"><a href="#MockClickTarget-10"><span class="linenos">10</span></a><span class="w">    </span><span class="sd">"""Read mouse clicks and return coordinates in the shared pixel space."""</span>
+</span><span id="MockClickTarget-11"><a href="#MockClickTarget-11"><span class="linenos">11</span></a>
+</span><span id="MockClickTarget-12"><a href="#MockClickTarget-12"><span class="linenos">12</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"xArm target"</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span> <span class="n">persistent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget-13"><a href="#MockClickTarget-13"><span class="linenos">13</span></a><span class="w">        </span><span class="sd">"""Set up the click window.</span>
+</span><span id="MockClickTarget-14"><a href="#MockClickTarget-14"><span class="linenos">14</span></a>
+</span><span id="MockClickTarget-15"><a href="#MockClickTarget-15"><span class="linenos">15</span></a><span class="sd">        Args:</span>
+</span><span id="MockClickTarget-16"><a href="#MockClickTarget-16"><span class="linenos">16</span></a><span class="sd">            title: Text in the window title bar.</span>
+</span><span id="MockClickTarget-17"><a href="#MockClickTarget-17"><span class="linenos">17</span></a><span class="sd">            window_size: Window width and height in pixels.</span>
+</span><span id="MockClickTarget-18"><a href="#MockClickTarget-18"><span class="linenos">18</span></a><span class="sd">            persistent: Keep the window open between calls to get_target.</span>
+</span><span id="MockClickTarget-19"><a href="#MockClickTarget-19"><span class="linenos">19</span></a>
+</span><span id="MockClickTarget-20"><a href="#MockClickTarget-20"><span class="linenos">20</span></a><span class="sd">        Raises:</span>
+</span><span id="MockClickTarget-21"><a href="#MockClickTarget-21"><span class="linenos">21</span></a><span class="sd">            ValueError: Either window dimension is zero or negative.</span>
+</span><span id="MockClickTarget-22"><a href="#MockClickTarget-22"><span class="linenos">22</span></a><span class="sd">        """</span>
+</span><span id="MockClickTarget-23"><a href="#MockClickTarget-23"><span class="linenos">23</span></a>        <span class="k">if</span> <span class="n">window_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">window_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="MockClickTarget-24"><a href="#MockClickTarget-24"><span class="linenos">24</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Window dimensions must be positive."</span><span class="p">)</span>
+</span><span id="MockClickTarget-25"><a href="#MockClickTarget-25"><span class="linenos">25</span></a>
+</span><span id="MockClickTarget-26"><a href="#MockClickTarget-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_title</span> <span class="o">=</span> <span class="n">title</span>
+</span><span id="MockClickTarget-27"><a href="#MockClickTarget-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="n">window_size</span>
+</span><span id="MockClickTarget-28"><a href="#MockClickTarget-28"><span class="linenos">28</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_persistent</span> <span class="o">=</span> <span class="n">persistent</span>
+</span><span id="MockClickTarget-29"><a href="#MockClickTarget-29"><span class="linenos">29</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="MockClickTarget-30"><a href="#MockClickTarget-30"><span class="linenos">30</span></a>        <span class="k">if</span> <span class="n">window_size</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">):</span>
+</span><span id="MockClickTarget-31"><a href="#MockClickTarget-31"><span class="linenos">31</span></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Click coordinates will be scaled to 800 by 600."</span><span class="p">)</span>
+</span><span id="MockClickTarget-32"><a href="#MockClickTarget-32"><span class="linenos">32</span></a>
+</span><span id="MockClickTarget-33"><a href="#MockClickTarget-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="MockClickTarget-34"><a href="#MockClickTarget-34"><span class="linenos">34</span></a><span class="w">        </span><span class="sd">"""Open the window if needed and wait for a click.</span>
+</span><span id="MockClickTarget-35"><a href="#MockClickTarget-35"><span class="linenos">35</span></a>
+</span><span id="MockClickTarget-36"><a href="#MockClickTarget-36"><span class="linenos">36</span></a><span class="sd">        Returns:</span>
+</span><span id="MockClickTarget-37"><a href="#MockClickTarget-37"><span class="linenos">37</span></a><span class="sd">            The clicked x and y in the shared pixel space.</span>
+</span><span id="MockClickTarget-38"><a href="#MockClickTarget-38"><span class="linenos">38</span></a>
+</span><span id="MockClickTarget-39"><a href="#MockClickTarget-39"><span class="linenos">39</span></a><span class="sd">        Raises:</span>
+</span><span id="MockClickTarget-40"><a href="#MockClickTarget-40"><span class="linenos">40</span></a><span class="sd">            TargetSelectionCancelled: The user closes the window or presses Escape.</span>
+</span><span id="MockClickTarget-41"><a href="#MockClickTarget-41"><span class="linenos">41</span></a><span class="sd">        """</span>
+</span><span id="MockClickTarget-42"><a href="#MockClickTarget-42"><span class="linenos">42</span></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+</span><span id="MockClickTarget-43"><a href="#MockClickTarget-43"><span class="linenos">43</span></a>
+</span><span id="MockClickTarget-44"><a href="#MockClickTarget-44"><span class="linenos">44</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="MockClickTarget-45"><a href="#MockClickTarget-45"><span class="linenos">45</span></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget-46"><a href="#MockClickTarget-46"><span class="linenos">46</span></a>                <span class="n">pygame</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+</span><span id="MockClickTarget-47"><a href="#MockClickTarget-47"><span class="linenos">47</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
+</span><span id="MockClickTarget-48"><a href="#MockClickTarget-48"><span class="linenos">48</span></a>                <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_caption</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_title</span><span class="p">)</span>
+</span><span id="MockClickTarget-49"><a href="#MockClickTarget-49"><span class="linenos">49</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_draw_hint</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_window</span><span class="p">)</span>
+</span><span id="MockClickTarget-50"><a href="#MockClickTarget-50"><span class="linenos">50</span></a>
+</span><span id="MockClickTarget-51"><a href="#MockClickTarget-51"><span class="linenos">51</span></a>            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="MockClickTarget-52"><a href="#MockClickTarget-52"><span class="linenos">52</span></a>                <span class="n">event</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="MockClickTarget-53"><a href="#MockClickTarget-53"><span class="linenos">53</span></a>                <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">QUIT</span> <span class="ow">or</span> <span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">KEYDOWN</span> <span class="ow">and</span> <span class="n">event</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">K_ESCAPE</span><span class="p">):</span>
+</span><span id="MockClickTarget-54"><a href="#MockClickTarget-54"><span class="linenos">54</span></a>                    <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="MockClickTarget-55"><a href="#MockClickTarget-55"><span class="linenos">55</span></a>                    <span class="k">raise</span> <span class="n">TargetSelectionCancelled</span><span class="p">(</span><span class="s2">"Target window closed."</span><span class="p">)</span>
+</span><span id="MockClickTarget-56"><a href="#MockClickTarget-56"><span class="linenos">56</span></a>                <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">MOUSEBUTTONDOWN</span><span class="p">:</span>
+</span><span id="MockClickTarget-57"><a href="#MockClickTarget-57"><span class="linenos">57</span></a>                    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">pos</span>
+</span><span id="MockClickTarget-58"><a href="#MockClickTarget-58"><span class="linenos">58</span></a>                    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mf">800.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span> <span class="o">*</span> <span class="mf">600.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="MockClickTarget-59"><a href="#MockClickTarget-59"><span class="linenos">59</span></a>        <span class="k">finally</span><span class="p">:</span>
+</span><span id="MockClickTarget-60"><a href="#MockClickTarget-60"><span class="linenos">60</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_persistent</span><span class="p">:</span>
+</span><span id="MockClickTarget-61"><a href="#MockClickTarget-61"><span class="linenos">61</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="MockClickTarget-62"><a href="#MockClickTarget-62"><span class="linenos">62</span></a>
+</span><span id="MockClickTarget-63"><a href="#MockClickTarget-63"><span class="linenos">63</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget-64"><a href="#MockClickTarget-64"><span class="linenos">64</span></a><span class="w">        </span><span class="sd">"""Close the click window and release Pygame."""</span>
+</span><span id="MockClickTarget-65"><a href="#MockClickTarget-65"><span class="linenos">65</span></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+</span><span id="MockClickTarget-66"><a href="#MockClickTarget-66"><span class="linenos">66</span></a>
+</span><span id="MockClickTarget-67"><a href="#MockClickTarget-67"><span class="linenos">67</span></a>        <span class="n">pygame</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</span><span id="MockClickTarget-68"><a href="#MockClickTarget-68"><span class="linenos">68</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="MockClickTarget-69"><a href="#MockClickTarget-69"><span class="linenos">69</span></a>
+</span><span id="MockClickTarget-70"><a href="#MockClickTarget-70"><span class="linenos">70</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_hint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget-71"><a href="#MockClickTarget-71"><span class="linenos">71</span></a><span class="w">        </span><span class="sd">"""Draw the hint if a font is available."""</span>
+</span><span id="MockClickTarget-72"><a href="#MockClickTarget-72"><span class="linenos">72</span></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+</span><span id="MockClickTarget-73"><a href="#MockClickTarget-73"><span class="linenos">73</span></a>
+</span><span id="MockClickTarget-74"><a href="#MockClickTarget-74"><span class="linenos">74</span></a>        <span class="n">window</span><span class="o">.</span><span class="n">fill</span><span class="p">((</span><span class="mi">245</span><span class="p">,</span> <span class="mi">245</span><span class="p">,</span> <span class="mi">245</span><span class="p">))</span>
+</span><span id="MockClickTarget-75"><a href="#MockClickTarget-75"><span class="linenos">75</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="MockClickTarget-76"><a href="#MockClickTarget-76"><span class="linenos">76</span></a>            <span class="n">font</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">font</span><span class="o">.</span><span class="n">Font</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+</span><span id="MockClickTarget-77"><a href="#MockClickTarget-77"><span class="linenos">77</span></a>            <span class="n">hint</span> <span class="o">=</span> <span class="n">font</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"Click a target or press Escape to close."</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span><span id="MockClickTarget-78"><a href="#MockClickTarget-78"><span class="linenos">78</span></a>            <span class="n">window</span><span class="o">.</span><span class="n">blit</span><span class="p">(</span><span class="n">hint</span><span class="p">,</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+</span><span id="MockClickTarget-79"><a href="#MockClickTarget-79"><span class="linenos">79</span></a>        <span class="k">except</span> <span class="n">pygame</span><span class="o">.</span><span class="n">error</span><span class="p">:</span>
+</span><span id="MockClickTarget-80"><a href="#MockClickTarget-80"><span class="linenos">80</span></a>            <span class="k">pass</span>
+</span><span id="MockClickTarget-81"><a href="#MockClickTarget-81"><span class="linenos">81</span></a>
+</span><span id="MockClickTarget-82"><a href="#MockClickTarget-82"><span class="linenos">82</span></a>        <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">flip</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Read mouse clicks and return coordinates in the shared pixel space.</p>
+</div>
+
+
+                            <div id="MockClickTarget.__init__" class="classattr">
+                                        <input id="MockClickTarget.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="name">MockClickTarget</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'xArm target'</span>,</span><span class="param">	<span class="n">window_size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">)</span>,</span><span class="param">	<span class="n">persistent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></span>)</span>
+
+                <label class="view-source-button" for="MockClickTarget.__init__-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MockClickTarget.__init__"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MockClickTarget.__init__-12"><a href="#MockClickTarget.__init__-12"><span class="linenos">12</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"xArm target"</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span> <span class="n">persistent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget.__init__-13"><a href="#MockClickTarget.__init__-13"><span class="linenos">13</span></a><span class="w">        </span><span class="sd">"""Set up the click window.</span>
+</span><span id="MockClickTarget.__init__-14"><a href="#MockClickTarget.__init__-14"><span class="linenos">14</span></a>
+</span><span id="MockClickTarget.__init__-15"><a href="#MockClickTarget.__init__-15"><span class="linenos">15</span></a><span class="sd">        Args:</span>
+</span><span id="MockClickTarget.__init__-16"><a href="#MockClickTarget.__init__-16"><span class="linenos">16</span></a><span class="sd">            title: Text in the window title bar.</span>
+</span><span id="MockClickTarget.__init__-17"><a href="#MockClickTarget.__init__-17"><span class="linenos">17</span></a><span class="sd">            window_size: Window width and height in pixels.</span>
+</span><span id="MockClickTarget.__init__-18"><a href="#MockClickTarget.__init__-18"><span class="linenos">18</span></a><span class="sd">            persistent: Keep the window open between calls to get_target.</span>
+</span><span id="MockClickTarget.__init__-19"><a href="#MockClickTarget.__init__-19"><span class="linenos">19</span></a>
+</span><span id="MockClickTarget.__init__-20"><a href="#MockClickTarget.__init__-20"><span class="linenos">20</span></a><span class="sd">        Raises:</span>
+</span><span id="MockClickTarget.__init__-21"><a href="#MockClickTarget.__init__-21"><span class="linenos">21</span></a><span class="sd">            ValueError: Either window dimension is zero or negative.</span>
+</span><span id="MockClickTarget.__init__-22"><a href="#MockClickTarget.__init__-22"><span class="linenos">22</span></a><span class="sd">        """</span>
+</span><span id="MockClickTarget.__init__-23"><a href="#MockClickTarget.__init__-23"><span class="linenos">23</span></a>        <span class="k">if</span> <span class="n">window_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">window_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="MockClickTarget.__init__-24"><a href="#MockClickTarget.__init__-24"><span class="linenos">24</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Window dimensions must be positive."</span><span class="p">)</span>
+</span><span id="MockClickTarget.__init__-25"><a href="#MockClickTarget.__init__-25"><span class="linenos">25</span></a>
+</span><span id="MockClickTarget.__init__-26"><a href="#MockClickTarget.__init__-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_title</span> <span class="o">=</span> <span class="n">title</span>
+</span><span id="MockClickTarget.__init__-27"><a href="#MockClickTarget.__init__-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="n">window_size</span>
+</span><span id="MockClickTarget.__init__-28"><a href="#MockClickTarget.__init__-28"><span class="linenos">28</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_persistent</span> <span class="o">=</span> <span class="n">persistent</span>
+</span><span id="MockClickTarget.__init__-29"><a href="#MockClickTarget.__init__-29"><span class="linenos">29</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="MockClickTarget.__init__-30"><a href="#MockClickTarget.__init__-30"><span class="linenos">30</span></a>        <span class="k">if</span> <span class="n">window_size</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">):</span>
+</span><span id="MockClickTarget.__init__-31"><a href="#MockClickTarget.__init__-31"><span class="linenos">31</span></a>            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Click coordinates will be scaled to 800 by 600."</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Set up the click window.</p>
+
+<p>Args:
+    title: Text in the window title bar.
+    window_size: Window width and height in pixels.
+    persistent: Keep the window open between calls to get_target.</p>
+
+<p>Raises:
+    ValueError: Either window dimension is zero or negative.</p>
+</div>
+
+
+                            </div>
+                            <div id="MockClickTarget.get_target" class="classattr">
+                                        <input id="MockClickTarget.get_target-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">get_target</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>:</span></span>
+
+                <label class="view-source-button" for="MockClickTarget.get_target-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MockClickTarget.get_target"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MockClickTarget.get_target-33"><a href="#MockClickTarget.get_target-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="MockClickTarget.get_target-34"><a href="#MockClickTarget.get_target-34"><span class="linenos">34</span></a><span class="w">        </span><span class="sd">"""Open the window if needed and wait for a click.</span>
+</span><span id="MockClickTarget.get_target-35"><a href="#MockClickTarget.get_target-35"><span class="linenos">35</span></a>
+</span><span id="MockClickTarget.get_target-36"><a href="#MockClickTarget.get_target-36"><span class="linenos">36</span></a><span class="sd">        Returns:</span>
+</span><span id="MockClickTarget.get_target-37"><a href="#MockClickTarget.get_target-37"><span class="linenos">37</span></a><span class="sd">            The clicked x and y in the shared pixel space.</span>
+</span><span id="MockClickTarget.get_target-38"><a href="#MockClickTarget.get_target-38"><span class="linenos">38</span></a>
+</span><span id="MockClickTarget.get_target-39"><a href="#MockClickTarget.get_target-39"><span class="linenos">39</span></a><span class="sd">        Raises:</span>
+</span><span id="MockClickTarget.get_target-40"><a href="#MockClickTarget.get_target-40"><span class="linenos">40</span></a><span class="sd">            TargetSelectionCancelled: The user closes the window or presses Escape.</span>
+</span><span id="MockClickTarget.get_target-41"><a href="#MockClickTarget.get_target-41"><span class="linenos">41</span></a><span class="sd">        """</span>
+</span><span id="MockClickTarget.get_target-42"><a href="#MockClickTarget.get_target-42"><span class="linenos">42</span></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+</span><span id="MockClickTarget.get_target-43"><a href="#MockClickTarget.get_target-43"><span class="linenos">43</span></a>
+</span><span id="MockClickTarget.get_target-44"><a href="#MockClickTarget.get_target-44"><span class="linenos">44</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-45"><a href="#MockClickTarget.get_target-45"><span class="linenos">45</span></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-46"><a href="#MockClickTarget.get_target-46"><span class="linenos">46</span></a>                <span class="n">pygame</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+</span><span id="MockClickTarget.get_target-47"><a href="#MockClickTarget.get_target-47"><span class="linenos">47</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">)</span>
+</span><span id="MockClickTarget.get_target-48"><a href="#MockClickTarget.get_target-48"><span class="linenos">48</span></a>                <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_caption</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_title</span><span class="p">)</span>
+</span><span id="MockClickTarget.get_target-49"><a href="#MockClickTarget.get_target-49"><span class="linenos">49</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_draw_hint</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_window</span><span class="p">)</span>
+</span><span id="MockClickTarget.get_target-50"><a href="#MockClickTarget.get_target-50"><span class="linenos">50</span></a>
+</span><span id="MockClickTarget.get_target-51"><a href="#MockClickTarget.get_target-51"><span class="linenos">51</span></a>            <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-52"><a href="#MockClickTarget.get_target-52"><span class="linenos">52</span></a>                <span class="n">event</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="MockClickTarget.get_target-53"><a href="#MockClickTarget.get_target-53"><span class="linenos">53</span></a>                <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">QUIT</span> <span class="ow">or</span> <span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">KEYDOWN</span> <span class="ow">and</span> <span class="n">event</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">K_ESCAPE</span><span class="p">):</span>
+</span><span id="MockClickTarget.get_target-54"><a href="#MockClickTarget.get_target-54"><span class="linenos">54</span></a>                    <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span id="MockClickTarget.get_target-55"><a href="#MockClickTarget.get_target-55"><span class="linenos">55</span></a>                    <span class="k">raise</span> <span class="n">TargetSelectionCancelled</span><span class="p">(</span><span class="s2">"Target window closed."</span><span class="p">)</span>
+</span><span id="MockClickTarget.get_target-56"><a href="#MockClickTarget.get_target-56"><span class="linenos">56</span></a>                <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">MOUSEBUTTONDOWN</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-57"><a href="#MockClickTarget.get_target-57"><span class="linenos">57</span></a>                    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">pos</span>
+</span><span id="MockClickTarget.get_target-58"><a href="#MockClickTarget.get_target-58"><span class="linenos">58</span></a>                    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mf">800.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span> <span class="o">*</span> <span class="mf">600.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="MockClickTarget.get_target-59"><a href="#MockClickTarget.get_target-59"><span class="linenos">59</span></a>        <span class="k">finally</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-60"><a href="#MockClickTarget.get_target-60"><span class="linenos">60</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_persistent</span><span class="p">:</span>
+</span><span id="MockClickTarget.get_target-61"><a href="#MockClickTarget.get_target-61"><span class="linenos">61</span></a>                <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Open the window if needed and wait for a click.</p>
+
+<p>Returns:
+    The clicked x and y in the shared pixel space.</p>
+
+<p>Raises:
+    TargetSelectionCancelled: The user closes the window or presses Escape.</p>
+</div>
+
+
+                            </div>
+                            <div id="MockClickTarget.close" class="classattr">
+                                        <input id="MockClickTarget.close-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">close</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="MockClickTarget.close-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#MockClickTarget.close"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="MockClickTarget.close-63"><a href="#MockClickTarget.close-63"><span class="linenos">63</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="MockClickTarget.close-64"><a href="#MockClickTarget.close-64"><span class="linenos">64</span></a><span class="w">        </span><span class="sd">"""Close the click window and release Pygame."""</span>
+</span><span id="MockClickTarget.close-65"><a href="#MockClickTarget.close-65"><span class="linenos">65</span></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+</span><span id="MockClickTarget.close-66"><a href="#MockClickTarget.close-66"><span class="linenos">66</span></a>
+</span><span id="MockClickTarget.close-67"><a href="#MockClickTarget.close-67"><span class="linenos">67</span></a>        <span class="n">pygame</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span>
+</span><span id="MockClickTarget.close-68"><a href="#MockClickTarget.close-68"><span class="linenos">68</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="kc">None</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Close the click window and release Pygame.</p>
+</div>
+
+
+                            </div>
+                </section>
+    </main>
+<script>
+    function escapeHTML(html) {
+        return document.createElement('div').appendChild(document.createTextNode(html)).parentNode.innerHTML;
+    }
+
+    const originalContent = document.querySelector("main.pdoc");
+    let currentContent = originalContent;
+
+    function setContent(innerHTML) {
+        let elem;
+        if (innerHTML) {
+            elem = document.createElement("main");
+            elem.classList.add("pdoc");
+            elem.innerHTML = innerHTML;
+        } else {
+            elem = originalContent;
+        }
+        if (currentContent !== elem) {
+            currentContent.replaceWith(elem);
+            currentContent = elem;
+        }
+    }
+
+    function getSearchTerm() {
+        return (new URL(window.location)).searchParams.get("search");
+    }
+
+    const searchBox = document.querySelector(".pdoc input[type=search]");
+    searchBox.addEventListener("input", function () {
+        let url = new URL(window.location);
+        if (searchBox.value.trim()) {
+            url.hash = "";
+            url.searchParams.set("search", searchBox.value);
+        } else {
+            url.searchParams.delete("search");
+        }
+        history.replaceState("", "", url.toString());
+        onInput();
+    });
+    window.addEventListener("popstate", onInput);
+
+
+    let search, searchErr;
+
+    async function initialize() {
+        try {
+            search = await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.type = "text/javascript";
+                script.async = true;
+                script.onload = () => resolve(window.pdocSearch);
+                script.onerror = (e) => reject(e);
+                script.src = "search.js";
+                document.getElementsByTagName("head")[0].appendChild(script);
+            });
+        } catch (e) {
+            console.error("Cannot fetch pdoc search index");
+            searchErr = "Cannot fetch search index.";
+        }
+        onInput();
+
+        document.querySelector("nav.pdoc").addEventListener("click", e => {
+            if (e.target.hash) {
+                searchBox.value = "";
+                searchBox.dispatchEvent(new Event("input"));
+            }
+        });
+    }
+
+    function onInput() {
+        setContent((() => {
+            const term = getSearchTerm();
+            if (!term) {
+                return null
+            }
+            if (searchErr) {
+                return `<h3>Error: ${searchErr}</h3>`
+            }
+            if (!search) {
+                return "<h3>Searching...</h3>"
+            }
+
+            window.scrollTo({top: 0, left: 0, behavior: 'auto'});
+
+            const results = search(term);
+
+            let html;
+            if (results.length === 0) {
+                html = `No search results for '${escapeHTML(term)}'.`
+            } else {
+                html = `<h4>${results.length} search result${results.length > 1 ? "s" : ""} for '${escapeHTML(term)}'.</h4>`;
+            }
+            for (let result of results.slice(0, 10)) {
+                let doc = result.doc;
+                let url = `${doc.modulename.replaceAll(".", "/")}.html`;
+                if (doc.qualname) {
+                    url += `#${doc.qualname}`;
+                }
+
+                let heading;
+                switch (result.doc.kind) {
+                    case "function":
+                        if (doc.fullname.endsWith(".__init__")) {
+                            heading = `<span class="name">${doc.fullname.replace(/\.__init__$/, "")}</span>${doc.signature}`;
+                        } else {
+                            heading = `<span class="def">${doc.funcdef}</span> <span class="name">${doc.fullname}</span>${doc.signature}`;
+                        }
+                        break;
+                    case "class":
+                        heading = `<span class="def">class</span> <span class="name">${doc.fullname}</span>`;
+                        if (doc.bases)
+                            heading += `<wbr>(<span class="base">${doc.bases}</span>)`;
+                        heading += `:`;
+                        break;
+                    case "variable":
+                        heading = `<span class="name">${doc.fullname}</span>`;
+                        if (doc.annotation)
+                            heading += `<span class="annotation">${doc.annotation}</span>`;
+                        if (doc.default_value)
+                            heading += `<span class="default_value"> = ${doc.default_value}</span>`;
+                        break;
+                    default:
+                        heading = `<span class="name">${doc.fullname}</span>`;
+                        break;
+                }
+                html += `
+                        <section class="search-result">
+                        <a href="${url}" class="attr ${doc.kind}">${heading}</a>
+                        <div class="docstring">${doc.doc}</div>
+                        </section>
+                    `;
+
+            }
+            return html;
+        })());
+    }
+
+    if (getSearchTerm()) {
+        initialize();
+        searchBox.value = getSearchTerm();
+        onInput();
+    } else {
+        searchBox.addEventListener("focus", initialize, {once: true});
+    }
+
+    searchBox.addEventListener("keydown", e => {
+        if (["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) {
+            let focused = currentContent.querySelector(".search-result.focused");
+            if (!focused) {
+                currentContent.querySelector(".search-result").classList.add("focused");
+            } else if (
+                e.key === "ArrowDown"
+                && focused.nextElementSibling
+                && focused.nextElementSibling.classList.contains("search-result")
+            ) {
+                focused.classList.remove("focused");
+                focused.nextElementSibling.classList.add("focused");
+                focused.nextElementSibling.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest",
+                    inline: "nearest"
+                });
+            } else if (
+                e.key === "ArrowUp"
+                && focused.previousElementSibling
+                && focused.previousElementSibling.classList.contains("search-result")
+            ) {
+                focused.classList.remove("focused");
+                focused.previousElementSibling.classList.add("focused");
+                focused.previousElementSibling.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest",
+                    inline: "nearest"
+                });
+            } else if (
+                e.key === "Enter"
+            ) {
+                focused.querySelector("a").click();
+            }
+        }
+    });
+</script></body>
+</html>

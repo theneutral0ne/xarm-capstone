@@ -1,0 +1,42 @@
+Week 13 first movement with the teacher simulator
+ROS 2 Jazzy on Windows with RViz and ros2_control mock hardware
+
+> python first_movement.py 6
+Simulated battery voltage: 7.4
+Servo position: 525
+
+> ros2 topic echo --once /joint_states sensor_msgs/msg/JointState
+header:
+  stamp:
+    sec: 1795847262
+    nanosec: 608890200
+  frame_id: base_link
+name:
+- elbow
+- grip_left
+- shoulder_lift
+- shoulder_pan
+- wrist_flex
+- wrist_roll
+position:
+- 0.0
+- 0.0
+- 0.20106192982974677
+- 0.07853981633974483
+- 0.0
+- 0.0
+velocity:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+effort:
+- .nan
+- .nan
+- .nan
+- .nan
+- .nan
+- .nan
+---

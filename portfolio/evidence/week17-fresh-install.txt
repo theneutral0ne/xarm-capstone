@@ -1,0 +1,116 @@
+Clean Week 17 clone and a fresh Python virtual environment
+3fa2198
+ROS 2 Jazzy on Windows (RoboStack)
+> python -m venv --system-site-packages .venv
+> python -m pip install -e ".[mock,dev]" colcon-common-extensions
+Obtaining file:///C:/je49d/t6-c119004
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: xarm-toolkit
+  Building editable for xarm-toolkit (pyproject.toml): started
+  Building editable for xarm-toolkit (pyproject.toml): finished with status 'done'
+  Created wheel for xarm-toolkit: filename=xarm_toolkit-0.1.0-0.editable-py3-none-any.whl size=4682 sha256=97b2ace06afe9dc0cd203c6265013153b5215878f0f5d2c9e71edcece873a49e
+  Stored in directory: C:\Users\riley\AppData\Local\Temp\pip-ephem-wheel-cache-sv0030bt\wheels\1d\0c\5d\bf38107224e437ec32724aa0ca1e5af0429fa437f53ed43925
+Successfully built xarm-toolkit
+Installing collected packages: xarm-toolkit
+Successfully installed xarm-toolkit-0.1.0
+Resolved colcon before binding the project interpreter: C:/je49d/j/Scripts\colcon.exe
+> python -m pip install --ignore-installed --no-deps colcon-core
+Collecting colcon-core
+  Downloading colcon_core-0.21.3-py3-none-any.whl.metadata (2.4 kB)
+Downloading colcon_core-0.21.3-py3-none-any.whl (153 kB)
+Installing collected packages: colcon-core
+Successfully installed colcon-core-0.21.3
+Colcon uses the virtual environment: C:\je49d\t6-c119004\.venv\Scripts\colcon.exe
+> colcon build --packages-select xarm_ros2_node
+Starting >>> xarm_ros2_node
+Finished <<< xarm_ros2_node [2.62s]
+
+Summary: 1 package finished [2.84s]
+> colcon test --packages-select xarm_ros2_node --return-code-on-test-failure --python-testing pytest --pytest-args ../../../tests/test_ros_integration.py
+Starting >>> xarm_ros2_node
+--- stderr: xarm_ros2_node
+Finished <<< xarm_ros2_node [2.69s]
+
+
+============================== warnings summary ===============================
+
+..\..\..\..\j\Lib\site-packages\lark\utils.py:163
+
+  Warning: module 'sre_parse' is deprecated
+
+
+
+..\..\..\..\j\Lib\site-packages\lark\utils.py:164
+
+  Warning: module 'sre_constants' is deprecated
+
+
+
+..\..\..\..\j\Lib\site-packages\pygame\pkgdata.py:25
+
+  Warning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+
+
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---
+
+Summary: 1 package finished [3.11s]
+  1 package had stderr output: xarm_ros2_node
+> colcon test-result --verbose
+Summary: 1 test, 0 errors, 0 failures, 0 skipped
+> python -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\je49d\t6-c119004\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\je49d\t6-c119004
+configfile: pyproject.toml
+plugins: colcon-core-0.21.3, ament_copyright-0.17.5, ament_flake8-0.17.5, ament_lint-0.17.5, ament_pep257-0.17.5, launch_testing-3.4.12, launch_testing_ros-0.26.13, cov-7.1.0, repeat-0.9.4, rerunfailures-16.6.1, typeguard-4.6.1
+collecting ... collected 21 items
+
+tests/test_ari_tracker.py::TestARIPersonTracker::test_frame_without_target_clears_previous_target PASSED [  4%]
+tests/test_ari_tracker.py::TestARIPersonTracker::test_get_target_cancels_before_any_message PASSED [  9%]
+tests/test_ari_tracker.py::TestARIPersonTracker::test_latest_mock_message_supplies_float_coordinates PASSED [ 14%]
+tests/test_ari_tracker.py::TestARIPersonTracker::test_out_of_bounds_target_cancels PASSED [ 19%]
+tests/test_arm_controller.py::TestArmController::test_centre_click PASSED [ 23%]
+tests/test_arm_controller.py::TestArmController::test_close_twice PASSED [ 28%]
+tests/test_arm_controller.py::TestArmController::test_edge_clicks PASSED [ 33%]
+tests/test_arm_controller.py::TestArmController::test_invalid_position_is_rejected_before_sending PASSED [ 38%]
+tests/test_arm_controller.py::TestArmController::test_missing_arm_explains_the_connection_error PASSED [ 42%]
+tests/test_arm_controller.py::TestArmController::test_reads_and_unload_use_the_driver PASSED [ 47%]
+tests/test_mock_click.py::TestMockClickTarget::test_click_returns_a_float_pair PASSED [ 52%]
+tests/test_mock_click.py::TestMockClickTarget::test_close_window_cancels PASSED [ 57%]
+tests/test_mock_click.py::TestMockClickTarget::test_custom_window_keeps_the_shared_coordinates PASSED [ 61%]
+tests/test_mock_click.py::TestMockClickTarget::test_escape_cancels PASSED [ 66%]
+tests/test_mock_click.py::TestMockClickTarget::test_persistent_window_keeps_queued_clicks_and_closes_on_escape PASSED [ 71%]
+tests/test_ros_integration.py::TestROSIntegration::test_click_reaches_arm_through_ros PASSED [ 76%]
+tests/test_swap_demo.py::TestSwapDemo::test_both_sources_use_the_same_arm_loop
+tests/test_swap_demo.py::TestSwapDemo::test_both_sources_use_the_same_arm_loop PASSED [ 80%]
+tests/test_swap_demo.py::TestSwapDemo::test_empty_ari_can_cancel_without_an_arm PASSED [ 85%]
+tests/test_target_source.py::TestTargetSource::test_cancel_is_a_runtime_error PASSED [ 90%]
+tests/test_target_source.py::TestTargetSource::test_empty_ari_stub_uses_the_cancel_exception PASSED [ 95%]
+tests/test_target_source.py::TestTargetSource::test_sources_implement_target_source PASSED [100%]
+
+============================== warnings summary ===============================
+..\j\Lib\site-packages\lark\utils.py:163
+  Warning: module 'sre_parse' is deprecated
+
+..\j\Lib\site-packages\lark\utils.py:164
+  Warning: module 'sre_constants' is deprecated
+
+..\j\Lib\site-packages\pygame\pkgdata.py:25
+  Warning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============== 21 passed, 3 warnings, 2 subtests passed in 2.55s ==============
+> python scripts/swap_demo.py ari
+ARI tracker is a stub for /UNRESOLVED_ari_person_topic. No live subscription.
+No ARI target has been received.

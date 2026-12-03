@@ -1,4 +1,0 @@
-> python scripts/swap_demo.py ari
-
-No ARI target has been received.
-ARI tracker is a stub for /UNRESOLVED_ari_person_topic. No live subscription.

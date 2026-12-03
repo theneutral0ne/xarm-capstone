@@ -34,6 +34,13 @@ The reference follower opens the USB controller and builds one `Servo` per joint
 
 These are the reference IDs. The actual joint mapping, movement direction and clearance still need checking on the lab arm.
 
+## Toolkit plan
+
+The Pygame source will return a pair of screen coordinates. The arm controller will turn that pair into servo moves and give them to xarm.Controller. Only the wrapper will open the HID connection, send moves, read positions or close the device. ROS 2 and the target sources can use the wrapper without knowing how it talks to the board.
+
+The xarm package already has the driver functions for this arm. It uses an MIT licence and the available 0.0.4 release is from 2021. It depends on hidapi to open the USB device. The installed hidapi wheel offers a BSD-style licence, among other options. Pygame can be added next week for mouse events and the target window.
+
+
 ## Decisions for Week 14
 
 - Raise an error for servo positions outside 0 to 1000. That makes a bad command clear.
@@ -42,12 +49,15 @@ These are the reference IDs. The actual joint mapping, movement direction and cl
 
 ## Setup and evidence
 
-The course environment is Ubuntu 24.04 with ROS 2 Jazzy, under WSL2 or in a VM. For a physical arm, record the actual `lsusb` entry, the available `/dev/hidraw*` device and the udev rule used. With WSL2, confirm USB passthrough before trying the script.
+The teacher simulator was built and run on Windows with ROS 2 Jazzy, RViz and ros2_control mock hardware. The source was the teacher's repository at commit 0ad2a41. The Windows setup used the shorter action name /a/follow_joint_trajectory to get around a crash in the local ROS runtime.
 
-The local check was source reading and Python package installation on Windows. WSL2 is unavailable here and the local device check did not find the course reference HID ID. Linux HID evidence, battery voltage, movement and position read-back are still lab checks. Run `python first_movement.py <confirmed-servo-id>` after confirming the ID and available movement on the lab arm, then record what it prints.
+On 28 November 2026, the Week 13 script moved simulated servo 6 (shoulder pan) from 500 to 525. It read back 525. The simulator's /joint_states showed shoulder_pan at about 0.079 radians. The log shows 7.4 V, which is the simulator's default value. The simulator uses mock hardware, so there was no physical USB, udev or battery reading for this run.
+
+[First-movement script](first_movement.py) and [terminal output](../evidence/week13-simulator.txt).
 
 ## Sources
 
 - [Session 13](https://civ-rob.netlify.app/sessions/session-13/)
 - [xarm 0.0.4 distribution](https://pypi.org/project/xarm/0.0.4/)
 - [Course follower reference](https://github.com/KaburaJ/hiwonder_xArm_1s/blob/main/learm_ros2/learm_ros2/follower.py)
+- [Teacher simulator used for this run](https://github.com/prgrobots/hiwonder_xArm_1s/tree/0ad2a417504a6852d06e978c28e6689b710e56fc)

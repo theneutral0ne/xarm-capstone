@@ -1,0 +1,7 @@
+# Reflection
+
+The Week 15 swap test is where the design made sense to me. The Pygame source and the ARI stub both gave the centre of the window to the same aiming loop. The fake arm got the same pan and tilt values both times. The arm code had no reason to know which source was running. I also checked what happened with an empty ARI stub. It stopped before the controller opened because there was no point to aim at.
+
+The ROS test helped me see where to look if it went wrong. A click at (600, 150) came through the topic with those same values. The fake controller then recorded pan 550 and tilt 460. If the point was wrong in the terminal, I'd start with the publisher. If the point was right and the arm aimed the wrong way, I'd check the mapping in the controller. In the simulator, I could check the five clicks against the joint readings as well as watch the arm move.
+
+If I started again, I'd get time on the physical arm early. I'd mark the centre and a few edge points on a target, then record where the arm actually pointed for each click. That would give me something to compare when changing the movement directions or the servo range. I'd also save a few real ARI messages while someone moves across the camera and then leaves the frame. The mock shows that an x and y pair can get to the arm. Those samples would help me test the conversion from ARI and decide when to drop the last point.

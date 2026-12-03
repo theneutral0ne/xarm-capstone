@@ -1,34 +1,31 @@
-# Part D ROS 2 integration
+# Part D ROS 2
 
-The click publisher gets an x and y from MockClickTarget and sends a geometry_msgs Point. The arm node listens on the same topic and calls point_at. The publisher owns the window. The arm node owns the USB controller and closes it at shutdown. Both default to target_xy. The arm movement time defaults to 500 ms.
+I kept the ROS nodes separate from the arm code. The publisher sends a `geometry_msgs/Point` from Pygame on `/target_xy`. The subscriber sends x and y to `point_at()`. It opens the controller once and closes it when the node stops. The default move takes 500 ms. [Sequence diagram](architecture.md#arm-and-transport)
 
-The toolkit is separate so the same point_at call works in the Python demo, ROS node and tests. Putting the servo mapping in the subscriber would give the demo and node different ways to point the arm. Keeping Pygame code out of the publisher also lets the click source own the window and coordinate scaling.
+## Run the simulator
 
-## Verified on Windows with ROS 2 Jazzy
-
-- [Colcon build output](evidence/week16-colcon.txt)
-- [Pytest output](evidence/week16-tests.txt)
-- [Screenshot of the ROS node list and topic echo](evidence/week16-ros-graph.png)
-- [ROS terminal output](evidence/week16-ros-graph.txt)
-
-The 21 tests passed with a fake arm and Pygame events. In the ROS check, the click at (600, 150) became Point(600.0, 150.0, 0.0). The subscriber sent pan 550 and tilt 460 to the fake controller. The CLI commands discovered both nodes and echoed that same point. This verifies the software path. It leaves physical movement and pointing accuracy to the lab check.
-
-## Lab demonstration
-
-Build and source the workspace with Jazzy. Run the two commands in separate terminals.
+Build the [teacher simulator](https://github.com/prgrobots/hiwonder_xArm_1s/tree/0ad2a417504a6852d06e978c28e6689b710e56fc). Install its Python package in the capstone virtual environment.
 
 ```bash
-ros2 run xarm_ros2_node xarm_node
-ros2 run xarm_ros2_node click_publisher
+python -m pip install ~/hiwonder_xArm_1s/xarm_sim
 ```
 
-Use a third terminal for the ROS checks.
+Open another terminal and start the simulator.
 
 ```bash
-ros2 node list
-ros2 topic echo /target_xy
+source /opt/ros/jazzy/setup.bash
+source ~/hiwonder_xArm_1s/install/setup.bash
+ros2 launch learm_ros2 sim.launch.py
 ```
 
-Record 20 to 30 seconds with the Pygame window, terminal and physical arm visible. Click left, right, higher and lower while the echoed points are visible. Capture what the arm actually does. The lab and shared installation tests are pending. Record any bench-to-installation differences if the class gets access to both setups.
+Run `XARM_SIM=1 ros2 run xarm_ros2_node xarm_node` in terminal 1. Use the same commands for terminals 2 and 3. [Running the ROS nodes](../README.md#running).
 
-[Session 16](https://civ-rob.netlify.app/sessions/session-16/)
+## Tests and demo
+
+I tested the full path with a fake controller. The click at (600, 150) came through ROS and sent pan 550 and tilt 460 to the controller. The package built and all 21 tests passed on Windows with Jazzy. [Clean checkout build and tests](evidence/week17-fresh-install.txt)
+
+If Pygame hangs on Windows, set `$env:SDL_DIRECTINPUT_ENABLED = '0'` in PowerShell before running the tests.
+
+The 25-second video shows the build, both nodes in the ROS terminal, Pygame clicks and the arm moving in the simulator. [Video](evidence/week16-sim-demo.mp4) and [ROS terminal and joint feedback](evidence/week16-simulator.txt).
+
+The Week 16 exercise allows the simulator. The final checklist asks for the physical arm. I still need to check USB, pointing accuracy and any changes when moving to the shared setup. [Session 16](https://civ-rob.netlify.app/sessions/session-16/) and [AT3 checklist](https://civ-rob.netlify.app/assessments/#at3-xarm-integration-capstone-sessions-1317).

@@ -1,6 +1,0 @@
-> colcon build --packages-select xarm_ros2_node
-
-Starting >>> xarm_ros2_node
-Finished <<< xarm_ros2_node [2.44s]
-
-Summary: 1 package finished [2.62s]

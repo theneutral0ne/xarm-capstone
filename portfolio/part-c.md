@@ -2,32 +2,33 @@
 
 ## ARI investigation
 
-The topic needs to be checked on the instructor's ARI. The unresolved topic name in the stub is a placeholder.
+NM TAFE published a topic list from a live run of Isabella. It includes a body tracking topic with an example body ID. The class recording would confirm which topic was used in Week 15.
 
-| What to check | Finding | Evidence to capture |
-| --- | --- | --- |
-| ROS version and connection | Pending lab access | ROS version, how the workstation connects, and whether a bridge is needed |
-| Topic name | Pending lab access | Topic list and the tracking topic selected |
-| Message type and fields | Pending lab access | Topic info, message definition and a few messages |
-| Position, origin and axes | Pending lab access | Compare the fields while moving left, right, up and down |
-| Range and update rate | Pending lab access | Values while walking across the view and topic rate |
-| Person, face or object tracking | Pending lab access | What the topic tracks and what it sends when tracking is lost |
+| Check | What I found |
+| --- | --- |
+| Topic | `/humans/bodies/usdhl/skeleton2d` in the live list. The body ID depends on the tracked body. |
+| Type and fields | `hri_msgs/Skeleton2D` has a `header` and a `skeleton` array. Each keypoint has `x`, `y` and a confidence value `c`. |
+| Frame and units | The points use normalised image coordinates. The message has `header.frame_id`. A class sample and a short movement test would confirm the frame ID and axis directions. |
+| Rate and loss of tracking | The class publish rate and what the topic sends when someone leaves the frame are still unknown. |
+| Connection | NM TAFE documents ROS 1 on Isabella and a WebSocket rosbridge. I'd check with the lab instructor how to pass the topic to ROS 2 Jazzy. |
 
-Use the matching ROS 1 or ROS 2 commands in Session 15 to list, inspect, echo and measure the topic.
+[NM TAFE live topic list](https://github.com/NM-TAFE/Isabella_Robot_Doc/blob/main/docs/software/ROS-Nodes-and-Services.md#hri--human-perception), [message definition](https://github.com/NM-TAFE/Isabella_Robot_Doc/blob/main/ros_nodes/hri_fullbody_node.md), [ROS 1 notes](https://github.com/NM-TAFE/Isabella_Robot_Doc/blob/main/docs/software/tf.md) and [PAL ARI documentation](https://docs.pal-robotics.com/ari/sdk/23.1.11/social-perception/detect-face.html).
 
 ## Data contract
 
-The arm takes two floats in an 800 by 600 space. The origin is at the top left. The mock messages supply x and y in that space. The actual field names, units and axes depend on the lab findings. Any scaling or axis change belongs inside _to_target.
+The mock already returns x and y in an 800 by 600 pixel space. ARI sends a list of normalised keypoints. I'd start with the neck point and check its confidence, then scale its x and y into the pixel space. That assumes the axes match Pygame. I'd check by moving right and down in the camera view. Any conversion goes in `_to_target` so the arm code stays the same.
 
-Extra fields only matter if they affect which target to use or whether the target is valid. For example, a real message may include confidence or a track ID. A mock frame with no target clears the last position. get_target then raises TargetSelectionCancelled.
+The stub clears the last point when a mock message has no target. Then `get_target()` raises `TargetSelectionCancelled`. The class samples would show when a live source should clear the point.
 
 ## Swap test
 
-The same run function took coordinates from both sources in the test and sent the same centre position to the fake arm. Both test runs closed the controller. The ARI command also exited cleanly with no message. ArmController is the same as Week 14.
+The mock and the ARI stub both sent the centre point through `run(source)` in the test. The fake arm got the same positions each time. With no target, the ARI stub stopped before opening the arm. [Test and ARI command output](evidence/week17-fresh-install.txt).
 
-- [Pytest output](evidence/week15-tests.txt)
-- [ARI stub command output](evidence/week15-ari-abort.txt)
+```bash
+XARM_SIM=1 python scripts/swap_demo.py mock
+python scripts/swap_demo.py ari
+```
 
-The Pygame-to-arm recording needs the lab arm. The real topic and data-contract comparison also need the shared ARI.
+[Mock swap demo in the simulator](evidence/week15-sim-demo.mp4).
 
-[Session 15](https://civ-rob.netlify.app/sessions/session-15/) and [ARI topic notes](https://civ-rob.netlify.app/capstone-xarm/researching-ari-topics/)
+[Session 15](https://civ-rob.netlify.app/sessions/session-15/)

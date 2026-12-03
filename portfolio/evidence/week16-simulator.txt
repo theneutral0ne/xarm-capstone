@@ -1,0 +1,43 @@
+Week 16 with teacher xArm simulator. Programmed Pygame click events.
+Reading actual /joint_states from the simulator.
+> ros2 node list --no-daemon --spin-time 2
+/a
+/click_publisher
+/controller_manager
+/evidence
+/interactive_marker_display_1221737776
+/joint_state_broadcaster
+/learmsystem
+/move_group
+/move_group/moveit
+/move_group_private_57472384
+/moveit_149831734
+/moveit_simple_controller_manager
+/robot_state_publisher
+/rviz2
+/rviz2
+/rviz2_private_1334868864
+/transform_listener_impl_38f9f00
+/transform_listener_impl_48a19a40
+/transform_listener_impl_4fba9f10
+/world_to_base_link
+/xarm_node
+Left   click (60, 300) -> pan -0.267 rad, lift +0.000 rad
+   /target_xy received: x=60.0, y=300.0, z=0.0
+Centre click (400, 300) -> pan +0.000 rad, lift +0.000 rad
+   /target_xy received: x=400.0, y=300.0, z=0.0
+Right  click (740, 300) -> pan +0.267 rad, lift +0.000 rad
+   /target_xy received: x=740.0, y=300.0, z=0.0
+High   click (400, 60) -> pan +0.000 rad, lift -0.201 rad
+   /target_xy received: x=400.0, y=60.0, z=0.0
+Low    click (400, 540) -> pan +0.000 rad, lift +0.201 rad
+   /target_xy received: x=400.0, y=540.0, z=0.0
+Escape closed the Pygame source.
+Verified all five simulated target positions.
+
+Independent ROS CLI check
+> ros2 topic echo --once /target_xy geometry_msgs/msg/Point
+x: 600.0
+y: 150.0
+z: 0.0
+---
